@@ -6,8 +6,8 @@
     "median_in_sample_rmse_degrees": 1.8011197944778374,
     "median_across_plant_spread_degrees": 8.58240903160146,
     "fits_not_at_any_optimization_bound": 44,
-    "source_output": "01_canonical_bendlab/results/fit_fig1c.csv",
-    "producer": "01_canonical_bendlab/fit_real.py::main and plant_spread",
+    "source_output": "results/fit_fig1c.csv",
+    "producer": "fit_real.py::main and plant_spread",
     "derivation_note": "The in-sample RMSE and spread medians are recomputed from the saved per-plant CSV because no separate overall summary field is stored."
   },
   "model_selection_20_seedlings": {
@@ -34,8 +34,8 @@
     "correct_selections": 72,
     "datasets_total": 75,
     "pooled_correct_fraction": 0.96,
-    "source_output": "01_canonical_bendlab/results/exp_design_model_selection.csv",
-    "producer": "01_canonical_bendlab/exp_design_model_selection.py"
+    "source_output": "results/exp_design_model_selection.csv",
+    "producer": "exp_design_model_selection.py"
   },
   "h4_ari_reproduction": {
     "ari_static_vs_sweep": 0.4416816742662783,
@@ -48,7 +48,7 @@
     "record_interval_hours": 0.5,
     "persistence_threshold": 0.5,
     "reported_ari_three_decimals": 0.442,
-    "source_code": "01_canonical_bendlab/round1.py::run_h4_h6",
+    "source_code": "round1.py::run_h4_h6",
     "reproduction_scope": "H4 static-versus-sweep simulation and clustering only; H6 is not run"
   },
   "phase_e_baseline_and_w1_rounding": {
@@ -143,8 +143,8 @@
     "fit_or_parameter_optimization_run": false
   },
   "input_files": [
-    "01_canonical_bendlab/results/fit_fig1c.csv",
-    "01_canonical_bendlab/results/exp_design_model_selection.csv",
+    "results/fit_fig1c.csv",
+    "results/exp_design_model_selection.csv",
     "02_workstream_A_external_benchmark/workstream_a/outputs/phase_e_w3_summary.json",
     "02_workstream_A_external_benchmark/workstream_a/outputs/benchmark_summary.json",
     "07_evidence_pack/outputs/identifiability_count.json"

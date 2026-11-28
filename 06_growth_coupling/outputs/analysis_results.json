@@ -357,7 +357,7 @@
   "overall_verdict_reason": "The preregistered estimate, geometry null, and/or post-registration total-response definition sensitivity do not yield one consistent classification.",
   "task7_consistency": {
     "w1_heldout_rows": 268,
-    "w1_median_rmse_deg_from_committed_per_plant_output": 14.407214533499541,
+    "w1_median_rmse_deg_from_committed_per_plant_output": 14.407214533499543,
     "recommended_paper_rounding_2dp": 14.41,
     "working_document_archive_range_scan": {
       "working_markdown_scope": "tracked Markdown excluding frozen snapshot directories and the new 06_growth_coupling deliverables",
@@ -391,12 +391,17 @@
           "text": "The archive covers one species and one protocol family. Its tracked unilateral intensities end at 5.8 W/m\u00b2, so the analysis does not evaluate the stated 7 W/m\u00b2 upper range. The measurements are tip-segment angles, not whole-stem shape or curvature. The archive does not expose batch structure or ground-truth model parameters. The cluster-sandwich intervals are approximate local Wald intervals and do not include uncertainty from model selection or archive sampling."
         },
         {
+          "path": "07_evidence_pack/CLAIM_AUDIT.md",
+          "line": 54,
+          "text": "| L73-L81 | B0 archive: 268 plants, 10 intensity groups from 0.7 to 5.8 W/m\u00b2; W1 14.41, B1 9.73, W2 9.97 degrees; late-window plateaus about 18-37 degrees. | **Confirmed as B0 values.** `benchmark_summary.json` and `PHASE_B0_REPORT.md` support the plant-held-out medians; the report's archived data audit lists the ten observed intensities and operational late-window range. The tracked CSV has maximum `light_i=5.8`; it contains no 7 W/m\u00b2 group. W1's 14.41 and W2's 9.97 are rounded B0 figures. |"
+        },
+        {
           "path": "docs/archive/PHASE_B0_FIXES_2026-10-23.md",
           "line": 58,
           "text": "paper-vs-archive intensity discrepancy (stated up to 7 W/m2; archived"
         }
       ],
-      "seven_w_m2_mention_count": 5,
+      "seven_w_m2_mention_count": 6,
       "tracked_unilateral_archive_intensity_min_w_m2": 0.7,
       "tracked_unilateral_archive_intensity_max_w_m2": 5.8,
       "tracked_unilateral_archive_intensity_groups": [
@@ -413,6 +418,6 @@
       ]
     }
   },
-  "runtime_seconds": 13.501236008999967,
+  "runtime_seconds": 12.718585403000134,
   "no_existing_outputs_modified": true
 }

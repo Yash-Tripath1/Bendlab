@@ -4,7 +4,7 @@
   "n_plants": 48,
   "direct_observed_peak_rate_criterion": {
     "definition": "fitted max_rate exceeds the plant's maximum absolute adjacent-sample observed angle change divided by the uniform sampling interval",
-    "feature_implementation": "01_canonical_bendlab/features.py::peak_rate",
+    "feature_implementation": "features.py::peak_rate",
     "smoothing": "none; raw adjacent observations",
     "units": "degrees per hour",
     "fitted_cap_above_observed_peak_count": 40,
@@ -77,10 +77,10 @@
   },
   "interpretation": "The 47/48 Jacobian-based count is reproducible from committed code and output. It is not the same estimand as the direct comparison with each plant's observed maximum adjacent-sample rate, which yields 40/48.",
   "inputs": {
-    "fit_csv": "01_canonical_bendlab/results/fit_fig1c.csv",
-    "uncertainty_csv": "01_canonical_bendlab/results/phaseA_fit_uncertainty.csv",
-    "phase_a_summary_json": "01_canonical_bendlab/results/phaseA_summary.json",
-    "observed_workbook": "01_canonical_bendlab/data/real/stem_angles_plosbiol2023_s13.xlsx"
+    "fit_csv": "results/fit_fig1c.csv",
+    "uncertainty_csv": "results/phaseA_fit_uncertainty.csv",
+    "phase_a_summary_json": "results/phaseA_summary.json",
+    "observed_workbook": "data/real/stem_angles_plosbiol2023_s13.xlsx"
   },
   "per_plant": [
     {

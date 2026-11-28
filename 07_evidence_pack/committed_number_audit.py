@@ -91,7 +91,7 @@ def reproduce_h4_ari(clean_fits: pd.DataFrame) -> dict:
         "record_interval_hours": float(round1.RECORD_DT),
         "persistence_threshold": float(round1.H4_ARI_PERSIST),
         "reported_ari_three_decimals": round(ari, 3),
-        "source_code": "01_canonical_bendlab/round1.py::run_h4_h6",
+        "source_code": "round1.py::run_h4_h6",
         "reproduction_scope": (
             "H4 static-versus-sweep simulation and clustering only; H6 is not run"
         ),
@@ -131,7 +131,7 @@ def main() -> None:
         "datasets_total": replicate_total,
         "pooled_correct_fraction": success_total / replicate_total,
         "source_output": str(MODEL_SELECTION_FILE.relative_to(ROOT)),
-        "producer": "01_canonical_bendlab/exp_design_model_selection.py",
+        "producer": "exp_design_model_selection.py",
     }
     require(replicate_total == 75 and round(success_total) == 72,
             "The committed 20-seedling model-selection result changed")
@@ -146,7 +146,7 @@ def main() -> None:
         "median_across_plant_spread_degrees": float(fits["spread"].median()),
         "fits_not_at_any_optimization_bound": int((fits["at_bound"] == "[]").sum()),
         "source_output": str(FIT_FILE.relative_to(ROOT)),
-        "producer": "01_canonical_bendlab/fit_real.py::main and plant_spread",
+        "producer": "fit_real.py::main and plant_spread",
         "derivation_note": (
             "The in-sample RMSE and spread medians are recomputed from the saved "
             "per-plant CSV because no separate overall summary field is stored."
