@@ -157,6 +157,11 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe build_site.py
 ```
 
+`07_evidence_pack/SHA256SUMS.txt` is hand-maintained. Regenerate it whenever a
+listed artifact is changed or regenerated, and include the updated manifest in
+the same commit. `Test-Sha256Manifest` below will hard-fail if the manifest is
+not regenerated correctly by throwing on any checksum mismatch.
+
 Verify both SHA-256 manifests in PowerShell:
 
 ```powershell

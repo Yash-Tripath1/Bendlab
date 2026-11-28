@@ -106,7 +106,7 @@ def main() -> None:
                 "fitted max_rate exceeds the plant's maximum absolute adjacent-sample "
                 "observed angle change divided by the uniform sampling interval"
             ),
-            "feature_implementation": "01_canonical_bendlab/features.py::peak_rate",
+            "feature_implementation": "features.py::peak_rate",
             "smoothing": "none; raw adjacent observations",
             "units": "degrees per hour",
             "fitted_cap_above_observed_peak_count": len(above),
@@ -129,14 +129,13 @@ def main() -> None:
             "output. It is not the same estimand as the direct comparison with each "
             "plant's observed maximum adjacent-sample rate, which yields 40/48."
         ),
-        # Preserve the committed artifact's provenance labels for an
-        # apples-to-apples comparison. The physical inputs above now resolve
-        # from the repository root after snapshot retirement.
+        # Record repository-root-relative paths for the saved inputs and
+        # the feature implementation used by this analysis.
         "inputs": {
-            "fit_csv": "01_canonical_bendlab/results/fit_fig1c.csv",
-            "uncertainty_csv": "01_canonical_bendlab/results/phaseA_fit_uncertainty.csv",
-            "phase_a_summary_json": "01_canonical_bendlab/results/phaseA_summary.json",
-            "observed_workbook": "01_canonical_bendlab/data/real/stem_angles_plosbiol2023_s13.xlsx",
+            "fit_csv": "results/fit_fig1c.csv",
+            "uncertainty_csv": "results/phaseA_fit_uncertainty.csv",
+            "phase_a_summary_json": "results/phaseA_summary.json",
+            "observed_workbook": "data/real/stem_angles_plosbiol2023_s13.xlsx",
         },
         "per_plant": rows,
     }

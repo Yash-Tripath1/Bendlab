@@ -387,7 +387,7 @@ def scan_range_mentions() -> dict:
         raise RuntimeError("Could not enumerate tracked Markdown files for Task 7 scan") from exc
     pattern = re.compile(r"0\.7\s*(?:to|[-\u2013\u2014])\s*7(?:\.0)?\s*W\s*/\s*m(?:\^?2|²)", re.IGNORECASE)
     upper_pattern = re.compile(r"(?<![\d.])7(?:\.0)?\s*W\s*/\s*m(?:\^?2|²)", re.IGNORECASE)
-    frozen_prefixes = ("01_canonical_bendlab/", "04_shape_extension_branch/", "05_data_external/")
+    frozen_prefixes = ("04_shape_extension_branch/", "05_data_external/")
     mentions = []
     upper_mentions = []
     for relative in paths:

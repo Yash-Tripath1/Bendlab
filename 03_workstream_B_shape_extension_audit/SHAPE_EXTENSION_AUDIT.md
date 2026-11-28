@@ -1,9 +1,9 @@
 # Phase B0 - Workstream B: audit of the shape-extension submission
 
 **Scope of this audit.** Independent check of the `shape-extension`
-branch of umaidsiddiqui10/Bendlab at commit
-`494687940c3490d1af6e4ac36abf4a4a59adc7e5` (branch tip verified
-2026-10-18; it has not moved from the submitted snapshot). This
+branch at commit `494687940c3490d1af6e4ac36abf4a4a59adc7e5` (branch tip
+verified 2026-10-18; it has not moved from the submitted snapshot; see the
+[archived provenance record](../docs/archive/PACKAGE_README_2026-10-23.md)). This
 workstream is independent of the Kempinski benchmark (Workstream A):
 nothing here uses real-plant data, and nothing in Workstream A is
 evidence for or against this extension. The branch was cloned to an
