@@ -1,4 +1,4 @@
-# Results I: model fitting and parameter degeneracy
+# BendLab: Results I: Model Fitting and Parameter Degeneracy
 
 **Date:** 11 October 2026; corrected 13 October 2026  
 **Sources:** `fit_real.py` and `sweep.py`  
@@ -28,7 +28,7 @@ treatment group (see `docs/DATA_CONTRACT.md`). The widened-bound refit of
 12 October used the same parameter bounds but the incorrect time base and
 is superseded.
 
-| Group | n | Median RMSE (degrees) | Across-plant SD (degrees) | RMSE / SD | Criterion met |
+| Group | n | Median RMSE (degrees) | Per-block median across-plant standard deviation at matched timestamps (degrees) | RMSE / SD | Criterion met |
 |---|---:|---:|---:|---:|---|
 | ZT0 | 7 | 1.97 | 5.17 | 0.38 | Yes |
 | ZT3 | 9 | 1.78 | 5.58 | 0.32 | Yes |
@@ -37,8 +37,11 @@ is superseded.
 | ZT12 | 9 | 1.41 | 11.47 | 0.12 | Yes |
 | ZT16 | 9 | 1.45 | 9.38 | 0.15 | Yes |
 
-The overall median RMSE is 1.80 degrees against a median across-plant
-standard deviation of 8.58 degrees (ratio 0.21).
+The overall median RMSE is 1.80 degrees. The 8.58-degree comparator is
+the median of the saved per-plant `spread` values; each value is the median
+across-plant standard deviation at matched timestamps within its block,
+calculated by `plant_spread` in [`fit_real.py`](../fit_real.py). The ratio
+of the reported medians is 0.21.
 
 **Interpretation.** Model error is smaller than variation among measured
 plants in all six groups, by a factor of approximately two to eight. The

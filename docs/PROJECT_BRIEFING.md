@@ -1,13 +1,10 @@
-# BendLab - Complete Project Briefing
+# BendLab: Project Briefing
 
-> **Status note, 16 October 2026.** This briefing is superseded by `docs/CURRENT_STATUS.md`, the canonical summary. Several claims here (hypothesis verdicts, H6 connectivity, vector sample sizes) were corrected or withdrawn after external review; see `docs/AUDIT_FOLLOWUP_RESULTS.md`.
+> **Document status:** Preserved historical briefing. [Current Status](CURRENT_STATUS.md) is canonical for current findings; [Project Overview](PROJECT_OVERVIEW.md) is the longer preserved overview.
+>
+> **Audit record, 16 October 2026.** Corrections and withdrawals affecting this briefing are documented in [Audit Response](AUDIT_RESPONSE_2026-10-16.md) and [Audit Follow-up Results](AUDIT_FOLLOWUP_RESULTS.md).
 
-
-**For:** Anadi Tripathi and Umaid
-**Date:** 15 October 2026
-**Status:** Active independent computational research project. Repository: https://github.com/Yash-Tripath1/Bendlab
-
-This document explains, in plain language, everything BendLab is, everything we have done, what we found, what we got wrong and corrected, and what should happen next. It assumes no prior context.
+This briefing introduces the model, measured-data analyses, corrections, and limitations for readers without prior context.
 
 ---
 
@@ -34,7 +31,7 @@ So each simulated plant is just four numbers:
 |---|---|
 | k | How strongly light pulls the plant |
 | tau | How quickly the bending speed responds (memory/sluggishness) |
-| max_rate | The fastest the stem can physically bend |
+| max_rate | The maximum bend rate permitted by the model |
 | φ0 (phi0) | The light direction the plant is responding to (fitted, for static-light experiments) |
 
 This simplicity is deliberate: with only four parameters, we can fit real plants, search huge populations, and understand exactly why the model succeeds or fails. It is also the model's main limitation (Section 9).
@@ -73,13 +70,13 @@ Findings (confirmed at 100,000 plants and again at 400,000):
 We designed an experiment-in-silico: can an adaptive policy that *chooses* the next light stimulus identify a hidden plant faster than fixed protocols? Version 1 was run; the improved version 2 (12 h budget, 5° observation noise, held-out ramp24 test, preregistered success criteria) is **written down and frozen in `docs/ADAPTIVE_IDENTIFICATION.md` and has deliberately not been run**. It remains available but is no longer the highest-value next step.
 
 ### 4.4 The visual simulator
-`bendlab_visual_simulator.html` is a standalone, browser-based version of the exact same model (validated to agree with the Python integrator to floating-point precision). It lets anyone - including non-programmers - change parameters, pick light regimes, compare twin plants, and export data. It is prepared for GitHub Pages (`docs/index.html`); publishing it only requires pushing the repo and enabling Pages.
+[`bendlab_visual_simulator.html`](../bendlab_visual_simulator.html) is a standalone browser-based version of the model, validated to agree with the Python integrator to floating-point precision. It lets readers change parameters, pick light regimes, compare twin plants, and export data. The project site is published from `docs/`; see the [site index](index.html).
 
 ---
 
 ## 5. The bug we caught, and the claim we retracted
 
-This deserves its own section because it is the part of the project we are proudest of.
+This section records a correction that changed the interpretation of the measured-data fits.
 
 An early version of the fitter integrated each seedling's curve from the wrong clock origin (absolute time instead of time since *its* light switched on). This distorted fits systematically, and produced a confident-sounding conclusion: *"the static-light model fails depending on time of day."*
 
@@ -167,12 +164,12 @@ not part of this public document.
 
 ---
 
-## 11. Recommended next steps (in order)
+## 11. Next steps recorded in this briefing
 
 1. **Seek external criticism** of the vector-stimulus predictions and of the model-selection experimental design (Section 8), before any sample-size claim is quoted.
 2. **Model v2 specification** (on paper, before code): biphasic-memory vs proprioception arms, judged on held-out ZT9/non-ZT9 data under preregistered criteria.
 3. **Fit the moving-sun panels** (Fig2B, Fig4A) now that moving-sun stimulus machinery exists - the next real-data validation.
-4. Publish the visual simulator via GitHub Pages (push + enable; five minutes).
+4. The visual simulator is available through the [published site index](index.html).
 5. H8 v2 run, only if the above stall.
 
 ---

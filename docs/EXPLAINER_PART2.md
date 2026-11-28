@@ -1,4 +1,6 @@
-# BendLab project overview: experiment series and validation
+# BendLab: Experiment Series and Validation
+
+> **Document status:** Preserved companion explainer. [Current Status](CURRENT_STATUS.md) is canonical for current findings; [Project Overview](PROJECT_OVERVIEW.md) is the longer preserved overview.
 
 > **Status note, 16 October 2026.** Following the external audit (`docs/AUDIT_RESPONSE_2026-10-16.md` and `docs/AUDIT_FOLLOWUP_RESULTS.md`), H3 is **supported** under the literal `PROBLEM_STATEMENT.md` criterion (>5x median neighbour feature distance: 20/8,064 edges), the H6 global connectivity claim is **withdrawn** (when `phi0` is held fixed during recombination, same-cluster retention drops near the cross-cluster control), H7's matched-budget spread shrinks to 0.021, and H8's fixed policy was corrected (neither adaptive policy beat random selection in v1). Sections 4 and 5 and `results/figures/explainer2_dashboard.png` reflect these post-audit updates; see `docs/CURRENT_STATUS.md` for the canonical summary across all phases.
 
@@ -24,8 +26,11 @@ model parameters, particularly in the uniform parameter population.
 
 The model was fitted independently to 48 sunflower stem-angle
 trajectories from Brooks et al. (2023). The median per-plant RMSE after
-correction of the time-base error is 1.80 degrees, compared with a median
-across-plant standard deviation of 8.58 degrees in the measured data.
+correction of the time-base error is 1.80 degrees. The 8.58-degree
+comparator is the median of the saved per-plant `spread` values; each
+value is the median across-plant standard deviation at matched timestamps
+within its block, calculated by `plant_spread` in
+[`fit_real.py`](../fit_real.py).
 
 An earlier analysis incorrectly interpreted midday and afternoon
 treatments as poorly represented by the model. That conclusion has been
@@ -80,15 +85,15 @@ near-equivalence holds while global cluster connectivity is **withdrawn**.
 The term "crossover" here denotes recombination of numerical parameter
 vectors; it does not simulate biological inheritance.
 
-## 5. Hypothesis status (post-audit canonical)
+## 5. Hypothesis status (post-audit snapshot)
 
-| Hypothesis | Current status |
+| Hypothesis | Post-audit status snapshot |
 |---|---|
 | H1: behaviour does not uniquely identify parameters | Supported as written (within-cluster ranges >= 20% of full range) |
 | H2: a light-direction change improves parameter recovery | Not supported as written (only `k` narrows; `tau`, `max_rate`, `phi0` widen) |
 | H3: behaviour contains discontinuities in parameter space | Supported as written (20/8,064 adjacent grid edges exceed 5x median feature distance; half-rise surface itself has no >2 h jump) |
 | H4: behavioural clusters do not persist across light regimes | Supported (ARI = 0.442 < 0.50 on the empirically weighted population) |
-| H5: the model reproduces measured sunflower trajectories | Supported in-sample (median RMSE 1.80 deg vs 8.58 deg spread; ZT9 limitation documented; held-out LOBO RMSE 11.75 deg) |
+| H5: the model reproduces measured sunflower trajectories | Supported in-sample (median RMSE 1.80 deg vs 8.58 deg median per-plant spread, each value the within-block median across-plant standard deviation at matched timestamps; ZT9 limitation documented; held-out LOBO RMSE 11.75 deg) |
 | H6: the degenerate parameter set is connected | Withdrawn (`phi0`-fixed recombinant retention 60.7% vs 47.0% cross-cluster control; 62.4% vs either parent) |
 | H7: protocols can be ranked by identifiability gain | Not supported (raw spread 0.091 < 0.10; matched 6 h budget spread 0.021) |
 | H8: adaptive protocol selection improves identification | Not supported in v1 (adaptive <= random under corrected policies; v2 specified) |

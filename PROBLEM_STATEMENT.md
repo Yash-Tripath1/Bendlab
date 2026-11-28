@@ -1,12 +1,11 @@
-# BendLab - problem statement
+# BendLab: Problem Statement
 
 ## Parameter identifiability in a minimal model of phototropic stem bending
 
-**Version:** 0.1.0  
-**Date:** 11 October 2026  
-**Authors:** Anadi Tripathi and Umaid  
-**Status:** Experiment series 1 complete; model extension and adaptive
-identification v2 specified
+**Authors:** Anadi Tripathi and Umaid Siddiqui
+
+**Status:** Current findings and open questions are summarized in
+[Current Status](docs/CURRENT_STATUS.md); wet-lab validation remains open.
 
 ---
 
@@ -73,8 +72,8 @@ where $\phi_n = \phi(t_n)$ is the light angle at step $n$. State angles
 are stored in degrees; the sine argument is converted to radians. Note
 that the cap is applied to the bend rate $r$ **after** each lag update,
 not to the stimulus term before the lag; this ordering is part of the
-model definition, is what `sim.py` implements, and is exercised by the
-checks in `check_model_contract.py`.
+model definition, is what [sim.py](sim.py) implements, and is exercised by the
+checks in [check_model_contract.py](check_model_contract.py).
 
 | Parameter | Unit | Interpretation |
 |---|---:|---|
@@ -101,9 +100,9 @@ photoreception, auxin transport or differential growth.
 - Initial stem angle: $0^\circ$ unless a protocol specifies otherwise.
 - Initial bend rate: $0^\circ\,\mathrm{h}^{-1}$.
 
-Parameter ranges are specified in `generate_plants.py`. The biologically
-weighted population is derived from the clean fits reported in
-`docs/RESULTS_ROUND0.md`.
+Parameter ranges are specified in [generate_plants.py](generate_plants.py).
+The biologically weighted population is derived from the clean fits reported
+in [docs/RESULTS_ROUND0.md](docs/RESULTS_ROUND0.md).
 
 ## 3. Research questions
 
@@ -162,8 +161,10 @@ persistence.
 ### H5 - Adequacy for measured sunflower trajectories
 
 When fitted independently to each measured sunflower trajectory, the
-model will produce a median RMSE below the across-plant standard
-deviation in at least five of the six stimulus-start-time groups.
+median RMSE will be below the corresponding block's median across-plant
+standard deviation at matched timestamps in at least five of the six
+stimulus-start-time groups. Each block value is computed by
+`plant_spread` in [fit_real.py](fit_real.py).
 
 **Falsification:** the criterion is met in four or fewer groups, or more
 than half of the individual fits require a parameter at an optimisation
@@ -194,9 +195,9 @@ more plants than random or fixed protocol selection when identification
 is defined by accurate prediction of a held-out protocol trajectory.
 
 Version 1 of this experiment was saturated. The pre-specified criterion
-for v2 is given in `docs/ADAPTIVE_IDENTIFICATION.md`: the best adaptive
-policy must exceed both non-adaptive baselines by at least five
-successful predictions per 100 plants.
+for v2 is given in [docs/ADAPTIVE_IDENTIFICATION.md](docs/ADAPTIVE_IDENTIFICATION.md):
+the best adaptive policy must exceed both non-adaptive baselines by at least
+five successful predictions per 100 plants.
 
 ## 5. Measured data
 
@@ -209,8 +210,8 @@ The measured dataset is S13 Data from:
 Sheet Fig1C contains sunflower stem-angle trajectories following
 unilateral blue-light stimulation beginning at six zeitgeber times
 (ZT0, ZT3, ZT6, ZT9, ZT12 and ZT16). The handling rules, including the
-requirement to analyse elapsed time from stimulus onset rather than
-absolute zeitgeber time, are specified in `docs/DATA_CONTRACT.md`.
+requirement to analyse elapsed time from stimulus onset rather than absolute
+zeitgeber time, are specified in [docs/DATA_CONTRACT.md](docs/DATA_CONTRACT.md).
 
 ## 6. Analysis sequence
 
@@ -256,6 +257,11 @@ thresholds and falsification criteria are recorded before the
 corresponding analyses are run. Corrections and retracted results remain
 in the results documents with the numerical values they affected, so that
 the provenance of each conclusion can be inspected.
+
+## Outcomes
+
+Current analysis outcomes and open questions are maintained in the
+[canonical Current Status](docs/CURRENT_STATUS.md).
 
 ## References
 

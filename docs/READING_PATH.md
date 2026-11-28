@@ -1,6 +1,6 @@
-# Reading paths
+# BendLab: Reading Paths
 
-Choose the route that matches your goal. Each route has at most five steps.
+Choose a route by task. Each route has at most five steps.
 
 ## Orient quickly
 
@@ -20,7 +20,7 @@ Choose the route that matches your goal. Each route has at most five steps.
 
 1. Follow the installation and regression-test steps in the [Quickstart](QUICKSTART.md).
 2. Read the evidence pack's [scope and commands](../07_evidence_pack/REPRODUCIBILITY.md); these reproduce the saved audit and figure checks, not every historical model fit.
-3. Create the environment using [`requirements-evidence.txt`](../07_evidence_pack/requirements-evidence.txt).
+3. Use the separate `.venv-evidence` environment described in the [Quickstart evidence section](QUICKSTART.md#reproduce-the-phase-e-w3-result).
 4. Run the listed commands from the repository root, keeping generated files separate until they are compared with committed outputs.
 5. Verify the [evidence checksums](../07_evidence_pack/SHA256SUMS.txt) and the protected growth-phase manifest.
 

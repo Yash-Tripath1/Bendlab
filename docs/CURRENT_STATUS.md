@@ -1,4 +1,4 @@
-# BendLab: current status (canonical)
+# BendLab: Current Status
 
 This is the single canonical summary of what BendLab has established,
 what it has withdrawn, and what remains open across Experiment Series 1,

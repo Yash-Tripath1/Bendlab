@@ -1,4 +1,6 @@
-# BendLab
+# BendLab: Project Overview
+
+> **Document status:** Preserved long-form overview. [Current Status](CURRENT_STATUS.md) is canonical for current findings and open questions.
 
 **Parameter identifiability in a minimal model of phototropic stem bending**
 
@@ -55,18 +57,19 @@ that the same parameters or mechanism have been established in living
 plants.
 
 The model fits the 48 measured trajectories in-sample with median RMSE
-1.80 degrees, compared with 8.58 degrees median across-plant spread, while
-leave-one-block-out median RMSE is 11.75 degrees. A shared circadian-gating
+1.80 degrees. The 8.58-degree comparator is the median of the saved
+per-plant `spread` values; each value is the median across-plant standard
+deviation at matched timestamps within its block, calculated by `plant_spread` in
+[`fit_real.py`](../fit_real.py). Leave-one-block-out median RMSE is
+11.75 degrees. A shared circadian-gating
 candidate improves all six held-out ZT9 curves from median RMSE 2.42 to
 1.44 degrees; this is a candidate extension supported by a held-out test,
-not a confirmed biological mechanism. In the post-audit H1-H8 record, H1,
-H3, H4, and H5 are supported with their stated qualifications; H2, H7, and
-H8 are not supported as specified; the global connectivity claim H6 was
-withdrawn. See [`docs/CURRENT_STATUS.md`](CURRENT_STATUS.md),
-[`docs/RESULTS_ROUND0.md`](RESULTS_ROUND0.md),
-[`docs/RESULTS_ROUND1.md`](RESULTS_ROUND1.md),
-[`docs/RESULTS_ROUND2_ZT9.md`](RESULTS_ROUND2_ZT9.md), and
-[`docs/AUDIT_FOLLOWUP_RESULTS.md`](AUDIT_FOLLOWUP_RESULTS.md).
+not a confirmed biological mechanism. For current H1-H8 outcomes and open
+questions, use the canonical [Current Status](CURRENT_STATUS.md). The dated
+analysis records remain in
+[Results Round 0](RESULTS_ROUND0.md), [Results Round 1](RESULTS_ROUND1.md),
+[Results Round 2](RESULTS_ROUND2_ZT9.md), and
+[Audit Follow-up Results](AUDIT_FOLLOWUP_RESULTS.md).
 
 ## Phase B0 external benchmark
 
@@ -143,15 +146,11 @@ measured physiological limit. See
 [`02_workstream_A_external_benchmark/PHASE_E_RESULTS.md`](../02_workstream_A_external_benchmark/PHASE_E_RESULTS.md), and
 [`02_workstream_A_external_benchmark/PHASE_E_SUPPORTING_ANALYSIS.md`](../02_workstream_A_external_benchmark/PHASE_E_SUPPORTING_ANALYSIS.md).
 
-## Current status
+## Current-status reference
 
-The canonical model and Experiment Series 1 findings are documented, and
-the Phase B0 benchmark, shape-extension audit, and Growth-aware
-Phototropism Phases A-E are recorded. Phase D is a prospective design
-simulation; Phase E's preregistered predictive threshold was not met.
-No wet-lab validation or biological mechanism is established by these
-analyses. The cross-workstream status, withdrawals, and remaining questions
-are maintained in [`docs/CURRENT_STATUS.md`](CURRENT_STATUS.md).
+The cross-workstream status, withdrawals, and remaining questions are
+maintained in the canonical [Current Status](CURRENT_STATUS.md). This overview
+provides the longer project context and evidence routes.
 
 ## Repository map
 
@@ -175,7 +174,7 @@ installation, tests, and the verified one-command figure/results check, see
 ## Interactive figure and site
 
 The interactive browser figure of the BendLab model was built with
-[Anima](https://github.com/Garinmckayl/anima) by Natnael Getenew. Its
+[Anima](https://github.com/Garinmckayl/anima). Its
 integrator was reviewed against `sim.py`; the stem outline is schematic,
 and the angle, bend rate, and trajectory chart are the model outputs. The
 figure is available at
@@ -203,7 +202,7 @@ limits are documented with the benchmark and growth-phase sources.
 
 - **Anadi Tripathi** ([@Yash-Tripath1](https://github.com/Yash-Tripath1)) - project lead; model implementation, analyses, and repository.
 - **Umaid Siddiqui** - collaborator; code review and crossover connectivity analysis.
-- The interactive figure was built with Anima by **Natnael Getenew**, as credited above.
+- The interactive figure was built with Anima by **Natnael Getenew**.
 
 AI-assisted tools (Arena.ai Agent Mode) were used for ideation, code
 development, debugging, and drafting. Data sources, licenses, and checksums

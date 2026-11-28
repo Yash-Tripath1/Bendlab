@@ -1,4 +1,4 @@
-# Paper outline
+# BendLab: Paper Outline
 
 | Paper section | Job | Paper data | Cite | Do not claim |
 |---|---|---|---|---|
