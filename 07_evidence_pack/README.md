@@ -1,4 +1,4 @@
-# BendLab evidence pack
+# BendLab: Evidence Pack
 
 This directory contains a no-refit evidence audit, reproducibility instructions,
 and six figures regenerated from committed outputs. It was assembled on

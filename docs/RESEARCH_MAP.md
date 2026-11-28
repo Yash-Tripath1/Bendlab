@@ -1,4 +1,4 @@
-# Research map
+# BendLab: Research Map
 
 This map describes the current checkout and the evidence routes between the paper-facing numbers, saved sources, and code. The numbered project sequence is 01 to 07. Entry 01 is retired from the current tree and retained in Git history; entries 02 to 07 remain as directories. The unnumbered `growth_phase/` programme predates that numbering convention.
 

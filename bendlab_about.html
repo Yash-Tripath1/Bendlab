@@ -25,13 +25,13 @@
 </head>
 <body>
 <header>
-  <h1>About BendLab</h1>
+  <h1>BendLab: About</h1>
   <p>BendLab asks a simple question with a measurable answer: when a sunflower seedling bends toward light, which of its internal settings does the bending curve actually reveal, and which stay hidden?</p>
 </header>
 <main>
   <div class="card wide">
     <h2>The question</h2>
-    <p class="small">We model a seedling with four settings: sensitivity (k), response lag (tau), a bend-rate cap (max_rate), and an effective light angle (phi0). If two very different settings produce the same curve, the curve cannot tell them apart, and any method that claims to read them off, from curve fitting to a neural network, is guessing. BendLab measures exactly where that information limit sits. It is a model-identifiability study, not yet evidence for a particular biological mechanism.</p>
+    <p class="small">The model represents a seedling with four settings: sensitivity (k), response lag (tau), a bend-rate cap (max_rate), and an effective light angle (phi0). When different settings produce the same curve, the curve alone cannot determine which settings generated it. BendLab examines this information limit within the model. This is a model-identifiability study, not evidence for a particular biological mechanism.</p>
   </div>
 
   <div class="card">
@@ -59,7 +59,7 @@
   <div class="card">
     <h2>Limitations, in plain sight</h2>
     <ul>
-      <li>The neural model has never seen a real plant. Fitted sunflower parameters often lie outside its training ranges, so do not apply it to measured curves without checking the self-consistency banner.</li>
+      <li>The neural model has never seen a real plant. Fitted sunflower parameters often lie outside its training ranges, so predictions for measured curves require a self-consistency check.</li>
       <li>The canonical four-parameter model treats <code>phi0</code> as an effective equilibrium angle under static light; physical lamp geometry requires explicit straightening (<code>gamma</code>) or circadian modulation (<code>sim_clock_gamma.py</code>).</li>
       <li>Several earlier conclusions were corrected or withdrawn after audit (the 13 Oct fitter time-base error, the H3 and H8 verdicts, the H6 connectivity claim, and Workstream B feature indexing). Every correction is documented in the repository.</li>
       <li>Nothing here is a validated wet-lab protocol. Sample-size and protocol-discrimination estimates come from stated simulation procedures and await laboratory testing.</li>

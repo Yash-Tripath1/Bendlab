@@ -1,4 +1,4 @@
-# Paper data sheet
+# BendLab: Paper Data Sheet
 
 ## 1. Data
 
@@ -58,7 +58,7 @@ PY
 
 ## 4. In-sample fit and transfer
 
-- Saved Fig1C median per-plant RMSE: 1.8011 degrees. Median between-plant spread: 8.5824 degrees. Source for both saved per-plant columns and their aggregation: `results/fit_fig1c.csv`; derived aggregate check: `07_evidence_pack/outputs/committed_number_audit.json`.
+- Saved Fig1C median per-plant RMSE: 1.8011 degrees. The median of the saved per-plant `spread` values is 8.5824 degrees; each value is the median across-plant standard deviation at matched timestamps within its block, calculated by `plant_spread` in [`fit_real.py`](../fit_real.py). Source for both saved per-plant columns and their aggregation: `results/fit_fig1c.csv`; derived aggregate check: `07_evidence_pack/outputs/committed_number_audit.json`.
 - Leave-one-block-out median curve RMSE: 11.7539 degrees. Mean band coverage: 0.88065. Source: `results/phaseA_summary.json`; related audit record: `docs/AUDIT_FOLLOWUP_RESULTS.md`.
 - Held-out ZT9 transfer: median RMSE was 2.4198 degrees for the static base model and 1.4392 degrees for the shared-clock model across 6 plants; all 6 per-plant errors decreased. The shared clock was fitted without ZT9. Sources: `results/clock_validation_summary.json`; `results/clock_validation_shared_heldout.csv`.
 
