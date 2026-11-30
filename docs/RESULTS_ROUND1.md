@@ -243,12 +243,15 @@ All checks passed. The audit verified the following.
   agreed to within $1.4\times10^{-14}$.
 - **H5 from the source data.** All 48 per-plant RMSEs were recomputed
   from the original workbook and saved parameters using elapsed time since
-  stimulus onset: median 1.801 degrees (reported 1.80), median spread
-  8.582 degrees (reported 8.58), with per-plant deviation below
-  $10^{-14}$. A regression check requires each fitted start time to
-  equal the stimulus-onset ZT of its treatment group and confirms the
-  number of bound-pinned fits, preventing silent recurrence of the
-  time-base error.
+  stimulus onset. Median per-plant RMSE was 1.801 degrees (reported
+  1.80); the median of the saved per-plant `spread` values was 8.582
+  degrees (reported 8.58). Each `spread` value is the per-block median
+  of across-plant standard deviations at matched timestamps, calculated
+  by [`plant_spread` in `fit_real.py`](../fit_real.py). Per-plant
+  deviation was below $10^{-14}$. A regression check requires each fitted
+  start time to equal the stimulus-onset ZT of its treatment group and
+  confirms the number of bound-pinned fits, preventing silent recurrence
+  of the time-base error.
 - **Exact degeneracy.** RMSE for ZT0-1 with and without the maximum-rate
   limit was 1.8939 degrees in both cases.
 - **Parameter retention.** Independent recomputation gave 9.3, 3.7, 13.6
