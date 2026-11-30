@@ -54,8 +54,11 @@ Expected audit summaries include:
 
 - 48 saved Fig1C fits; direct observed-peak comparison **40 above / 8 at or
   below**; saved Phase A Jacobian flag **47/48**.
-- Saved-fit medians **1.8011 degrees** in-sample RMSE and **8.5824 degrees**
-  across-plant spread; **44/48** fits not at any optimization bound.
+- Saved-fit median in-sample RMSE **1.8011 degrees**; median of the saved
+  per-plant `spread` values **8.5824 degrees**. Each `spread` value is the
+  per-block median of across-plant standard deviations at matched
+  timestamps, calculated by [`plant_spread` in `fit_real.py`](../fit_real.py);
+  **44/48** fits not at any optimization bound.
 - Model-selection result **72/75 = 96%** at the specified 160-degree, 2:1,
   20-seedling condition.
 - H4 ARI **0.441682** (reported to three decimals as **0.442**), using the
