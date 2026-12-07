@@ -4,14 +4,16 @@
 
 The v2.0.0 release procedure is documented for the human release operator; no
 v2.0.0 tag, GitHub release, or Zenodo version was created as part of this work.
-PR #13 merged into `origin/main` at `dcfa6d19c5e84ea44646cdafc19be19211fac15c`
-on 2026-11-28, consistent with the session date. The earlier warning about a
-future-dated remote commit used an incorrect session date and is withdrawn.
-The active-session worktree is not the release target: it is based on `4f33ede`
-and contains unmerged local changes. After this audit update is reviewed and
-merged, use a clean clone of the latest `origin/main` and follow the Windows
-PowerShell procedure below. Complete the metadata and provenance checks before
-creating the GitHub release and linking Zenodo.
+On 2026-12-07, read-only checks found `origin/main` at
+`8a0db157f71c9e202ea3e2e067c7c045fca14a9f` (PR #16 merge), the existing
+`v1.0.0` tag at `b09ea5aa6003082b41d726b2b8499ded313dcb21`, and only the
+`v1.0.0` GitHub release. Recheck these remote facts when operating the release.
+The active-session branch is a review branch, not a release target. Merge the
+proposed metadata and documentation changes through a PR first; then use a fresh
+clone of the latest `origin/main` and follow the Windows PowerShell procedure
+below. Review the known data-provenance limitations and decide whether to
+include the training datasets. Complete the metadata checks before creating
+the GitHub release and linking Zenodo.
 
 This document is an operational release note, not a scientific-results report.
 The Phase E report received a descriptive correction to distinguish the saved
@@ -21,8 +23,9 @@ figures, or data were regenerated, and no preregistrations were edited.
 
 ## Existing BendLab Zenodo release
 
-The following v1.0.0 metadata was supplied by the repository owner for this
-release audit; the Zenodo host was not accessed independently.
+The public v1.0.0 landing page was read-only inspected. The licence value in
+the table was supplied in the release handoff; it was not established by that
+landing page. No Zenodo edits were made.
 
 | Field | Existing release |
 |---|---|
@@ -44,55 +47,60 @@ will assign a new version-specific DOI for v2.0.0; record that DOI after the
 archive is created. Keep the external trajectory dataset's source attribution
 to Zenodo record 21206480 separate and unchanged.
 
-## Licence scope finding
+## Licence scope decision for v2.0.0
 
-The existing Zenodo v1.0.0 record lists CC-BY-4.0. The repository's top-level
-[`LICENSE`](../LICENSE) says the code is MIT-licensed and explicitly excludes
-the PLOS workbook in `data/real/`, which retains its source CC BY terms. The
-external archive is identified as CC-BY-4.0 in the project documentation. The
-Zenodo record's CC-BY-4.0 declaration and the repository's MIT code licence
-therefore have different stated scopes. This is a scope mismatch to carry into
-the v2.0.0 release review, not a determination that either licence is invalid.
-As instructed, neither the Zenodo record nor the repository `LICENSE` was
-changed.
+The v1.0.0 Zenodo record and repository `LICENSE` remain unchanged. For the
+planned v2.0.0 Zenodo record, the selected record-level licence is CC-BY-4.0;
+the software code remains MIT-licensed under the repository's top-level
+[`LICENSE`](../LICENSE). These declarations have different scopes. The
+record-level choice does not replace source terms for included data. Retain
+component-level attribution and licensing, and verify the redistribution
+rights and provenance of every included item. The v2.0.0 `CITATION.cff`
+therefore identifies the software licence as MIT; set the Zenodo record-level
+licence separately to CC-BY-4.0. Do not change the v1.0.0 record or the
+repository `LICENSE`.
 
-The legacy `results/adaptation_instruction_dataset.csv` is documented as an
-orphan with no tracked generator, source record, or current code consumer. The
-inverse dataset's described generation seed cannot be independently checked
-because its generator is not in the checkout. Both files remain in the tree.
-Before archiving them as distributable materials, verify their provenance and
-redistribution rights or make an explicit, reviewed decision about their scope.
-No file was deleted in this audit.
+`results/adaptation_inverse_dataset.csv` has a tracked consumer
+(`train_inverse_model.py`) but no tracked generator, so its described seed
+cannot be independently verified from this checkout.
+`results/adaptation_instruction_dataset.csv` has neither a generator nor a
+consumer in the current tree. Both gaps and the SHA-256 values of these files
+are documented in [`DATA_CONTRACT.md`](../docs/DATA_CONTRACT.md); this is a
+known reproducibility limitation, not an open discrepancy. No scientific claim
+in this release depends on either file. The release-scope decision is whether
+the 11.6 MB of inverse-model training artifacts belong in the paper-facing
+archive. If they are included, ship them with the `DATA_CONTRACT.md` caveat and
+make no regeneration claim.
 
 ## Repository state and chronology
 
-As of 2026-11-28, `origin/main` is
-`dcfa6d19c5e84ea44646cdafc19be19211fac15c` (`dcfa6d1`), the merge commit for
-PR #13. GitHub reports that merge at `2026-11-28T09:46:02Z`, consistent with
-the session date. The earlier warning based on a 2026-11-11 session date was
-incorrect and is withdrawn.
+On 2026-12-07, read-only GitHub checks found `origin/main` at
+`8a0db157f71c9e202ea3e2e067c7c045fca14a9f` (`8a0db15`), the PR #16 merge,
+with `v1.0.0` as the only tag and GitHub release. No v2.0.0 tag, GitHub
+release, or Zenodo publication had been made at that check. PR #17 prepares the
+v2.0.0 metadata; recheck the live main SHA, tags, and releases at execution
+time. After PR #17 merges, use a fresh clean clone of the then-current
+`origin/main` and run the documented checks.
 
-The active-session branch remains based on `4f33ede` and its worktree contains
-unmerged changes; neither is the v2.0.0 release target. After this audit update
-is reviewed and merged, resolve the latest `origin/main` from a fresh, clean
-clone and run the documented checks. No v2.0.0 tag, GitHub release, or Zenodo
-publication was made in this work. The human operator should verify the live
-release target at the time of release rather than rely on a SHA recorded here.
-
-The v1.0.0 GitHub release is the only release observed, and no v2.0.0 tag or
-release was found. The root `CITATION.cff` records the archived v1.0.0 citation
-only; it does not assign a DOI to the current post-Phase B0-through-E tree. No
-`.zenodo.json` is present. The audit reports that the existing v1.0.0 Zenodo
-title is `Yash-Tripath1/Bendlab: v1.0.0`; this was not independently checked
-or changed. Verify that the future v2.0.0 Zenodo record has the intended title
-before publishing, as described below.
+The proposed `CITATION.cff` prepares v2.0.0 with the selected stable title,
+MIT code licence, and Anadi Tripathi's verified ORCID. It omits a release date
+and version-specific DOI until those exist; the concept DOI is retained. The
+root `.zenodo.json` specifies the matching archive title, version, creator
+metadata, and record-level CC-BY-4.0 licence. Validate both files locally and
+confirm the GitHub-Zenodo integration is enabled for the existing concept
+before creating the release. The `.zenodo.json` must be present in the merged
+release commit; after the release is processed, verify the actual Zenodo record
+metadata. Do not change the v1.0.0 record.
 
 ## Readiness checks completed
 
-- `.venv/bin/python -m pytest -q`: 17 passed in 1.76s on Python 3.11.2
-  during this audit.
-- `.venv/bin/cffconvert --validate --infile CITATION.cff`: valid CFF 1.2.0
-  metadata.
+- On 2026-12-07, `.venv/bin/python -m pytest -q`: 17 passed in 1.47s.
+- On 2026-12-07, `.venv/bin/cffconvert --validate --infile CITATION.cff`:
+  valid CFF 1.2.0 metadata for the proposed v2.0.0 citation.
+- On 2026-12-07, `.zenodo.json` parsed as JSON; checks confirmed the selected
+  title, `v2.0.0` version, Software upload type, `cc-by-4.0` record licence,
+  and Anadi Tripathi's ORCID. This is a local content check, not a validation
+  by Zenodo's importer.
 - A GitHub Actions workflow is added to run the regression suite on pushes,
   pull requests, and manual dispatch with Python 3.11 and `requirements.txt`.
   Verify its first GitHub check is green after this audit update is merged; no
@@ -101,7 +109,7 @@ before publishing, as described below.
 - `growth_phase/SHA256SUMS.txt`: 58 of 58 entries pass.
 - `07_evidence_pack/SHA256SUMS.txt`: 8 of 8 entries pass, including Figure 6.
 - Static syntax check: 79 Python files parsed, no syntax errors.
-- `pip check`: no broken requirements reported.
+- On 2026-12-07, `.venv/bin/python -m pip check`: no broken requirements reported.
 - The Phase C M0 versus B0 W1 RMSE contexts are reconciled in
   [`PAPER_DATA.md`](PAPER_DATA.md); neither source report was edited.
 - The evidence-pack README, reproducibility table, paper outline, and checksum
@@ -116,9 +124,11 @@ status.
 
 ## Human procedure for GitHub release v2.0.0 and Zenodo versioning
 
-Run these steps yourself in Windows PowerShell only after the chronology,
-provenance, and release-metadata reviews above are resolved. This procedure is
-for a clean clone; do not run it from the current active-session checkout.
+Run these steps yourself in Windows PowerShell after the release-metadata
+review and a documented include/exclude decision for the training datasets
+above. Their known provenance limitations must be disclosed if included, but
+do not by themselves block a release. This procedure is for a clean clone; do
+not run it from the current active-session checkout.
 
 ### 1. Prepare and verify the release commit
 
@@ -135,6 +145,10 @@ git cat-file -e "${target}:07_evidence_pack/PAPER_DATA.md"
 if ($LASTEXITCODE -ne 0) { throw "Paper data sheet is missing from release target." }
 git cat-file -e "${target}:07_evidence_pack/figures/fig06_phase_e_equivalence.png"
 if ($LASTEXITCODE -ne 0) { throw "Figure 6 is missing from release target." }
+git cat-file -e "${target}:.zenodo.json"
+if ($LASTEXITCODE -ne 0) { throw ".zenodo.json is missing from release target." }
+git cat-file -e "${target}:CITATION.cff"
+if ($LASTEXITCODE -ne 0) { throw "CITATION.cff is missing from release target." }
 $v1Tag = git ls-remote origin "refs/tags/v1.0.0"
 if (-not $v1Tag) { throw "The existing v1.0.0 tag was not found; stop and inspect tags." }
 $v1Commit = (git rev-parse "v1.0.0^{commit}").Trim()
@@ -187,11 +201,17 @@ is unused. Do not move or replace v1.0.0.
 
 ### 2. Connect the existing Zenodo concept before publishing
 
-In the Zenodo GitHub integration settings, enable
-`Yash-Tripath1/Bendlab` before creating the GitHub release. Confirm that the
-integration is associated with the existing BendLab concept DOI
-`10.5281/zenodo.23457744` and that it will create a new version of that concept
-record. Do not manually create a separate Zenodo concept record for v2.0.0.
+In the Zenodo GitHub integration settings, run **Sync now** and confirm
+`Yash-Tripath1/Bendlab` is enabled and associated with the existing BendLab
+concept DOI `10.5281/zenodo.23457744`. Confirm that a new GitHub release will
+create a version of that concept, not a separate concept record. The merged
+release target must contain both root metadata files: `.zenodo.json` supplies
+the intended Zenodo record title, version, creator data, and CC-BY-4.0 record
+licence; `CITATION.cff` supplies the software citation and MIT code licence.
+Check any available Zenodo draft/import preview against those choices. If the
+integration publishes immediately, make sure the metadata commit is merged
+before creating the GitHub release, then verify the record as soon as it
+appears. Do not manually create a separate Zenodo concept record for v2.0.0.
 
 ### 3. Create the GitHub release
 
@@ -227,21 +247,29 @@ manually:
    unchanged.
 2. Confirm a v2.0.0 record appears under concept DOI
    `10.5281/zenodo.23457744`, rather than as a separate concept record.
-3. Confirm the v2.0.0 record title is exactly `BendLab v2.0.0`, not an
-   owner/repository slug. The audit reports that the existing v1.0.0 title is
-   `Yash-Tripath1/Bendlab: v1.0.0`; that metadata was not changed. If the v2.0.0
-   draft still uses a repository slug, resolve its title before publication;
-   do not change the v1 record. Confirm the new version says `v2.0.0`, resource
-   type Software, and creators Anadi Tripathi and Umaid Siddiqui. Review the
-   record licence against the scope note above; do not silently change the
-   repository `LICENSE` or the v1.0.0 Zenodo record.
+3. Before publication, set and verify the exact archive title
+   `BendLab: reproducible software and analyses of sunflower phototropism`;
+   this is the selected stable title for v2.0.0 and future versions. Do not
+   publish with the owner/repository slug or a version number in the title,
+   because the title should identify the software series. Do not alter the
+   existing v1.0.0 metadata. Confirm
+   the separate version field is `v2.0.0`, resource type Software, and creators
+   are Anadi Tripathi (ORCID `0009-0002-9827-698X`) and Umaid Siddiqui. Set the
+   Zenodo record-level licence to CC-BY-4.0. After import, verify Zenodo
+   displays CC-BY-4.0 for the record, not MIT from `CITATION.cff`. The code
+   remains MIT under the repository `LICENSE`, and bundled source data retain
+   their own terms. Do not change the v1.0.0 record or the code licence.
 4. Copy the new version-specific DOI from the v2.0.0 landing page. Verify that
    it resolves to the new record and that the concept DOI still resolves to
    the version group. Use the version-specific DOI in the paper's software
    citation; retain the concept DOI when citing the series of versions.
 5. Record the new DOI, GitHub tag, exact commit SHA, Zenodo version, licence
-   metadata, and archive checksum in the paper and release notes.
+   metadata, and archive checksum in the paper and release notes. After Zenodo
+   confirms the version-specific DOI, make a separate reviewed metadata PR to
+   add that DOI (and the new record URL/release date) to `CITATION.cff` and
+   `README.md`; do not move or recreate the v2.0.0 tag for that follow-up.
 
-Do not report v2.0.0 as archived until these checks are complete. The record
-23457746 details in this file are owner-supplied; verify the displayed Zenodo
-metadata during the human release procedure.
+Do not report v2.0.0 as archived until these checks are complete. The v1.0.0
+landing page was read-only inspected, but the record-level licence in the table
+was supplied in the release handoff; verify the displayed metadata during the
+human release procedure.
