@@ -54,10 +54,12 @@ lists the paper-facing **v2.0.0** release under that concept DOI. Cite the
 version with DOI
 [10.5281/zenodo.24917472](https://doi.org/10.5281/zenodo.24917472); use the
 concept DOI when citing the version series. `CITATION.cff` records the v2.0.0
-version DOI. The Zenodo record-level licence is CC-BY-4.0,
-while the software code remains MIT-licensed. Both legacy adaptation CSVs are
-included with their known provenance limitations documented in
-[`docs/DATA_CONTRACT.md`](docs/DATA_CONTRACT.md); the release makes no claim
-that these files can be regenerated. This is the BendLab software record, not
-the separate external trajectory dataset record 21206480 (see
-[`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md)).
+version DOI. The Zenodo record-level licence is CC-BY-4.0, while the software
+code remains MIT-licensed. The frozen v2.0.0 ZIP retains a pre-publication
+`CITATION.cff` with no DOI field; the repository copy is updated, but the ZIP
+cannot be changed in place. A separately versioned follow-up release is
+required to distribute an archive with updated citation metadata. Both legacy
+adaptation CSVs remain in the archive; their provenance limitations and
+SHA-256 values are documented in [`docs/DATA_CONTRACT.md`](docs/DATA_CONTRACT.md).
+This is the BendLab software record, not the separate external trajectory
+dataset record 21206480 (see [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md)).

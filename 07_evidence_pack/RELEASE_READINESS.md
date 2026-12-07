@@ -2,17 +2,14 @@
 
 ## Decision
 
-GitHub and Zenodo currently report the v2.0.0 release as published. Their
-public APIs report 2026-12-07 as the release/publication date; this is later
-than the audit date, 2026-11-11, so the timestamp needs reconciliation before
-being treated as a past event. The GitHub release and Zenodo record are listed
-below as the APIs report them. PR #17 merged into `main` at
+GitHub and Zenodo currently report v2.0.0 as published, with 2026-12-07 as
+the release/publication date. PR #17 merged into `main` at
 `65a2eb8c91b462c37f51ae3fc12c6e821c1deae9`; the `v2.0.0` tag points to that
 commit. Zenodo record 24917472 has version DOI `10.5281/zenodo.24917472` under
-concept DOI `10.5281/zenodo.23457744`. This document preserves the pre-release
-checks and records the reported publication metadata. The v1.0.0 tag and
-record remain unchanged. For later releases, start from a fresh, clean clone
-of the then-current `origin/main` and adapt the procedure below.
+concept DOI `10.5281/zenodo.23457744`. This document records the reported
+publication metadata and the post-publication citation update. The v1.0.0 tag
+and record remain unchanged. For later releases, start from a fresh, clean
+clone of the then-current `origin/main` and adapt the procedure below.
 
 This document is an operational release note, not a scientific-results report.
 The Phase E report received a descriptive correction to distinguish the saved
@@ -60,10 +57,17 @@ unchanged.
 | Archive file | `Yash-Tripath1/Bendlab-v2.0.0.zip` (20,453,149 bytes) |
 | Archive MD5 | `0b6cd8fa2c66f392d1759a6d228eeafd` |
 
-The published archive contains both `results/adaptation_inverse_dataset.csv`
-and `results/adaptation_instruction_dataset.csv`. The record metadata, title,
-version, creator ORCID, licence, parent concept, and file listing were checked
-against the public Zenodo record and API.
+Zenodo's public metadata and file listing were checked; both legacy adaptation
+CSVs remain in the ZIP, with their provenance limitations and SHA-256 values
+documented in [`DATA_CONTRACT.md`](../docs/DATA_CONTRACT.md).
+
+The frozen ZIP contains the pre-publication `CITATION.cff` from release commit
+`65a2eb8c91b462c37f51ae3fc12c6e821c1deae9`: it has no `doi:` field and its
+citation message still says the DOI will be added once assigned. The current
+repository `CITATION.cff` now has the version DOI, record URL, and publication
+date. This PR updates repository files only; it does not rewrite the v2.0.0
+ZIP or tag. A separately versioned follow-up release is required to ship a new
+archive with post-publication citation metadata; leave v2.0.0 unchanged.
 
 ## Licence scope decision for v2.0.0
 
@@ -72,18 +76,7 @@ published v2.0.0 record declares CC-BY-4.0, verified against the public Zenodo
 API; the software code remains MIT-licensed under the repository's top-level
 [`LICENSE`](../LICENSE) and `CITATION.cff`. These declarations have different
 scopes. The record-level licence does not replace source terms for included
-data. Retain component-level attribution and licensing, and do not infer
-regeneration or provenance beyond what is documented.
-
-`results/adaptation_inverse_dataset.csv` has a tracked consumer
-(`train_inverse_model.py`) but no tracked generator, so its described seed
-cannot be independently verified. `results/adaptation_instruction_dataset.csv`
-has neither a generator nor a consumer in the current tree. Both gaps and the
-SHA-256 values are documented in [`DATA_CONTRACT.md`](../docs/DATA_CONTRACT.md).
-These files are included in the published archive as a known reproducibility
-limitation, not an open discrepancy. No scientific claim in this release
-depends on either file; their inclusion does not imply that they can be
-regenerated.
+data.
 
 ## Repository state and chronology
 
@@ -102,7 +95,7 @@ by Zenodo, while retaining the MIT code licence and concept DOI. Root
 CC-BY-4.0 record licence. Zenodo's metadata was checked against those values.
 The v1.0.0 record and repository `LICENSE` remain unchanged.
 
-## Checks run for this metadata reconciliation (2026-11-11)
+## Checks run for this metadata reconciliation
 
 - `.venv/bin/python -m pytest -q`: 17 passed.
 - `.venv/bin/cffconvert --validate --infile CITATION.cff`: valid CFF 1.2.0.
@@ -131,12 +124,9 @@ status.
 
 The excerpts below preserve the v2.0.0 preflight checks and commands for audit;
 they are historical, not instructions to execute now. GitHub and Zenodo report
-the v2.0.0 release/record as published, although their reported date is future
-to this audit (see the note in the decision section). Do not rerun the release
-command or move the tag. For a later version, prepare a new version-specific
-checklist from a fresh clean clone of `main`; do not reuse the v2.0.0 constants
-unchanged. Keep the documented provenance limitations with both adaptation
-CSVs, without implying that they can be regenerated.
+the v2.0.0 release/record as published. Do not rerun the release command or
+move the tag. For a later version, prepare a new version-specific checklist
+from a fresh clean clone of `main`; do not reuse the v2.0.0 constants unchanged.
 
 ### 1. Release checkout and preflight checks (completed)
 
@@ -252,10 +242,8 @@ published. The following metadata were checked against the record:
 3. The title is `BendLab: reproducible software and analyses of sunflower
    phototropism`; version is `v2.0.0`; resource type is Software; creators are
    Anadi Tripathi (ORCID `0009-0002-9827-698X`) and Umaid Siddiqui.
-4. Zenodo reports record-level licence CC-BY-4.0. The repository code licence
-   remains MIT. Both legacy adaptation CSVs are present in the 20,453,149-byte
-   archive; their known reproducibility limitations are documented above and
-   in [`DATA_CONTRACT.md`](../docs/DATA_CONTRACT.md).
+4. Zenodo reports record-level licence CC-BY-4.0; the repository code licence
+   remains MIT.
 5. The version DOI is `10.5281/zenodo.24917472`; the archive is
    `Yash-Tripath1/Bendlab-v2.0.0.zip` with MD5
    `0b6cd8fa2c66f392d1759a6d228eeafd`. The concept DOI continues to identify
