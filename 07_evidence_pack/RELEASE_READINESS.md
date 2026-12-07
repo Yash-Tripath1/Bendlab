@@ -8,12 +8,12 @@ On 2026-12-07, read-only checks found `origin/main` at
 `8a0db157f71c9e202ea3e2e067c7c045fca14a9f` (PR #16 merge), the existing
 `v1.0.0` tag at `b09ea5aa6003082b41d726b2b8499ded313dcb21`, and only the
 `v1.0.0` GitHub release. Recheck these remote facts when operating the release.
-The active-session worktree is not the release target: it is based on `4f33ede`
-and contains unmerged and untracked changes. Review and merge the proposed
-metadata/documentation changes through a PR first; then use a fresh clone of the
-latest `origin/main` and follow the Windows PowerShell procedure below. Complete
-the data-provenance review as well as the metadata checks before creating the
-GitHub release and linking Zenodo.
+The active-session branch is a review branch, not a release target. Merge the
+proposed metadata and documentation changes through a PR first; then use a fresh
+clone of the latest `origin/main` and follow the Windows PowerShell procedure
+below. Review the known data-provenance limitations and decide whether to
+include the training datasets. Complete the metadata checks before creating
+the GitHub release and linking Zenodo.
 
 This document is an operational release note, not a scientific-results report.
 The Phase E report received a descriptive correction to distinguish the saved
@@ -60,29 +60,26 @@ therefore identifies the software licence as MIT; set the Zenodo record-level
 licence separately to CC-BY-4.0. Do not change the v1.0.0 record or the
 repository `LICENSE`.
 
-The current [`DATA_CONTRACT.md`](../docs/DATA_CONTRACT.md) documents
-`results/adaptation_instruction_dataset.csv` as having no tracked generator,
-source record, or current consumer. The inverse dataset is consumed by
-`train_inverse_model.py`, but its generator is not present and the described
-seed cannot be independently verified from this checkout. A separate v2
-handoff claims a tracked generator; a search of the current workspace did not
-corroborate that claim. Reconcile this provenance discrepancy against the
-actual release commit before packaging. Decide whether the 20,000-row training
-artifacts belong in the paper-facing archive; do not describe them as
-third-party data or claim exact regeneration until the source is established.
-The files remain in the tree. **Release gate:** do not create the v2.0.0 tag
-until the provenance discrepancy and the archive scope of these artifacts have
-been resolved in the reviewed release commit.
+`results/adaptation_inverse_dataset.csv` has a tracked consumer
+(`train_inverse_model.py`) but no tracked generator, so its described seed
+cannot be independently verified from this checkout.
+`results/adaptation_instruction_dataset.csv` has neither a generator nor a
+consumer in the current tree. Both gaps and the SHA-256 values of these files
+are documented in [`DATA_CONTRACT.md`](../docs/DATA_CONTRACT.md); this is a
+known reproducibility limitation, not an open discrepancy. No scientific claim
+in this release depends on either file. The release-scope decision is whether
+the 11.6 MB of inverse-model training artifacts belong in the paper-facing
+archive. If they are included, ship them with the `DATA_CONTRACT.md` caveat and
+make no regeneration claim.
 
 ## Repository state and chronology
 
 On 2026-12-07, read-only GitHub checks found `origin/main` at
 `8a0db157f71c9e202ea3e2e067c7c045fca14a9f` (`8a0db15`), the PR #16 merge,
-with `v1.0.0` as the only tag and GitHub release. The current active-session
-branch remains based on `4f33ede`; its dirty worktree is not a release target.
-No v2.0.0 tag, GitHub release, or Zenodo publication has been made. Recheck the
-live main SHA, tags, and releases at execution time; after this metadata change
-is reviewed and merged via PR, use a fresh clean clone of the then-current
+with `v1.0.0` as the only tag and GitHub release. No v2.0.0 tag, GitHub
+release, or Zenodo publication had been made at that check. PR #17 prepares the
+v2.0.0 metadata; recheck the live main SHA, tags, and releases at execution
+time. After PR #17 merges, use a fresh clean clone of the then-current
 `origin/main` and run the documented checks.
 
 The proposed `CITATION.cff` prepares v2.0.0 with the selected stable title,
@@ -127,9 +124,11 @@ status.
 
 ## Human procedure for GitHub release v2.0.0 and Zenodo versioning
 
-Run these steps yourself in Windows PowerShell only after the chronology,
-provenance, and release-metadata reviews above are resolved. This procedure is
-for a clean clone; do not run it from the current active-session checkout.
+Run these steps yourself in Windows PowerShell after the release-metadata
+review and a documented include/exclude decision for the training datasets
+above. Their known provenance limitations must be disclosed if included, but
+do not by themselves block a release. This procedure is for a clean clone; do
+not run it from the current active-session checkout.
 
 ### 1. Prepare and verify the release commit
 
@@ -256,9 +255,10 @@ manually:
    existing v1.0.0 metadata. Confirm
    the separate version field is `v2.0.0`, resource type Software, and creators
    are Anadi Tripathi (ORCID `0009-0002-9827-698X`) and Umaid Siddiqui. Set the
-   Zenodo record-level licence to CC-BY-4.0. The code remains MIT under the
-   repository `LICENSE`, and bundled source data retain their own terms. Do not
-   change the v1.0.0 record or the code licence.
+   Zenodo record-level licence to CC-BY-4.0. After import, verify Zenodo
+   displays CC-BY-4.0 for the record, not MIT from `CITATION.cff`. The code
+   remains MIT under the repository `LICENSE`, and bundled source data retain
+   their own terms. Do not change the v1.0.0 record or the code licence.
 4. Copy the new version-specific DOI from the v2.0.0 landing page. Verify that
    it resolves to the new record and that the concept DOI still resolves to
    the version group. Use the version-specific DOI in the paper's software

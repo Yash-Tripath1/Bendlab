@@ -11,7 +11,7 @@
       "name": "Siddiqui, Umaid"
     }
   ],
-  "description": "BendLab is research software for simulating and analysing sunflower stem-angle responses to unilateral light. The v2.0.0 release is intended to archive the reviewed paper-facing analyses and reproducibility materials. These are computational analyses and model comparisons; they do not establish a biological mechanism or constitute new wet-lab validation. See README.md, docs/QUICKSTART.md, 07_evidence_pack/PAPER_DATA.md, and 07_evidence_pack/REPRODUCIBILITY.md for setup, evidence, data provenance, and limitations. The software code remains MIT-licensed; bundled datasets may retain separate source terms.",
+  "description": "BendLab is research software for simulating and analysing sunflower stem-angle responses to unilateral light. The v2.0.0 release archives the reviewed paper-facing analyses and reproducibility materials. These are computational analyses and model comparisons; they do not establish a biological mechanism or constitute new wet-lab validation. See README.md, docs/QUICKSTART.md, 07_evidence_pack/PAPER_DATA.md, and 07_evidence_pack/REPRODUCIBILITY.md for setup, evidence, data provenance, and limitations. The software code remains MIT-licensed; bundled datasets may retain separate source terms.",
   "access_right": "open",
   "license": "cc-by-4.0",
   "keywords": [
