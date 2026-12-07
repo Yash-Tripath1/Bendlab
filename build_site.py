@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the GitHub Pages site in docs/ from the standalone pages.
 
-Adds a shared tab bar (About / Simulator / Trained model / Curve fitter) to:
+Adds a shared tab bar (About / Simulator / Trained model / Curve fitter / Paper) to:
   bendlab_about.html            -> docs/about.html
   bendlab_visual_simulator.html -> docs/index.html
   bendlab_model_demo.html       -> docs/model.html
@@ -38,6 +38,7 @@ def nav(active: str, width: str) -> str:
         f'<a{attrs("simulator")} href="index.html">Simulator</a>'
         f'<a{attrs("model")} href="model.html">Trained model</a>'
         f'<a{attrs("fitter")} href="fitter.html">Curve fitter</a>'
+        f'<a{attrs("paper")} href="research-paper.html">Paper</a>'
         '<span class="spacer"></span>'
         '<a href="https://github.com/Yash-Tripath1/Bendlab" target="_blank" rel="noopener noreferrer">GitHub</a>'
         "</nav>"

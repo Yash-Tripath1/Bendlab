@@ -10,6 +10,14 @@ see the [Zenodo archive section](#citation-and-software-archive) for archive det
 
 BendLab asks what stem-angle trajectories can reveal about a plant's internal parameters. It combines a four-parameter simulator, fits to published sunflower trajectories, external benchmarking, shape-extension audits, and growth-aware analyses.
 
+## Read the paper
+
+<a href="https://yash-tripath1.github.io/Bendlab/research-paper.html"><img src="docs/papers/paper-cover.jpg" alt="Cover page of the BendLab research paper" width="220"></a>
+
+**[Read the full paper online](https://yash-tripath1.github.io/Bendlab/research-paper.html)** · [Download the 27-page PDF](docs/papers/BENDLAB_Research.pdf) · [Zenodo archive](https://doi.org/10.5281/zenodo.24917472)
+
+The online reader keeps the original figures and equations intact, provides section shortcuts, and embeds the PDF for browser search and zoom.
+
 ## Start here
 
 | Destination | Use |
