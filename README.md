@@ -48,12 +48,16 @@ The archived BendLab software release **v1.0.0** is available from Zenodo at
 [10.5281/zenodo.23457746](https://doi.org/10.5281/zenodo.23457746). It was
 archived from commit `b09ea5a` and predates Phases B0 through E, so this
 version DOI does not identify the current paper-facing code. The series is
-linked by concept DOI [10.5281/zenodo.23457744](https://doi.org/10.5281/zenodo.23457744).
-The planned paper-facing v2.0.0 release should be a new version under that
-concept and cited using its assigned version-specific DOI. `CITATION.cff`
-prepares the v2.0.0 software citation but deliberately omits its version DOI
-and release date until they exist; `.zenodo.json` specifies the intended
-archive metadata. The planned v2.0.0 Zenodo record-level licence is
-CC-BY-4.0, while the software code remains MIT-licensed. This is the BendLab software record, not
+linked by concept DOI
+[10.5281/zenodo.23457744](https://doi.org/10.5281/zenodo.23457744). Zenodo
+lists the paper-facing **v2.0.0** release under that concept DOI. Cite the
+version with DOI
+[10.5281/zenodo.24917472](https://doi.org/10.5281/zenodo.24917472); use the
+concept DOI when citing the version series. `CITATION.cff` records the v2.0.0
+version DOI. The Zenodo record-level licence is CC-BY-4.0,
+while the software code remains MIT-licensed. Both legacy adaptation CSVs are
+included with their known provenance limitations documented in
+[`docs/DATA_CONTRACT.md`](docs/DATA_CONTRACT.md); the release makes no claim
+that these files can be regenerated. This is the BendLab software record, not
 the separate external trajectory dataset record 21206480 (see
 [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md)).
