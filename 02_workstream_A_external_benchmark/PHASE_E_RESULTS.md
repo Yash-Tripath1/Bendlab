@@ -6,9 +6,11 @@ The preregistered question was whether an intensity-dependent restoring coeffici
 
 ## Model
 
-W3 uses the `sim_gamma.py` dynamics with `phi_light = 90 degrees` fixed as physical lamp geometry. The response gain `k` is shared across intensity. Intensity enters through the phenomenological restoring coefficient
+W3 uses the `sim_gamma.py` dynamics with `phi_light = 90 degrees` fixed as the nominal side-light protocol input; the archive does not record the lamp and plant positions needed to establish a per-plant incident angle. The response gain `k` is shared across intensity. Intensity enters through the phenomenological restoring coefficient
 
 `gamma(I) = exp(c0 + c1 * ln(I))`.
+
+**Illumination-geometry clarification.** The preregistration describes the fixed 90-degree input as physical lamp geometry. The manuscript now calls it the nominal protocol direction: the archive does not record lamp and plant positions needed to establish each plant's exact incident-light angle. This is a wording and interpretation clarification only; the model input and saved numerical results are unchanged. The preregistration file remains unaltered as the historical, pre-analysis record.
 
 The dynamics are
 
@@ -34,7 +36,7 @@ Median per-plant held-out RMSE over all 268 plants, in degrees:
 
 | Model | Median RMSE | 25th to 75th percentile |
 |---|---:|---:|
-| W1, intensity-dependent gain and fixed 90-degree light | 14.4072 | 11.5292 to 17.8708 |
+| W1, intensity-dependent gain and fixed nominal 90-degree input | 14.4072 | 11.5292 to 17.8708 |
 | W2, intensity-dependent effective target-angle diagnostic | 9.9781 | 7.1602 to 13.9161 |
 | W3, intensity-dependent restoring coefficient | 9.9968 | 7.3886 to 13.8278 |
 | B1, group-mean curve | 9.7347 | 7.3516 to 13.9853 |

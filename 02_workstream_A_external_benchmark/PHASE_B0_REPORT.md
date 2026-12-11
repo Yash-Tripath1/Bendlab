@@ -1,5 +1,7 @@
 # Phase B0 report - Workstream A: Kempinski external benchmark of the scalar model
 
+> **Illumination-geometry clarification:** the original report called the shared 90-degree direction known physical geometry. The revised manuscript treats 90 degrees as the nominal side-light model input: the archive does not record lamp and plant positions needed to establish each plant's incident-light angle. The fixed numerical input and saved results are unchanged; current wording below reflects this distinction.
+
 **Companion deliverable:** `SHAPE_EXTENSION_AUDIT.md` (Workstream B).
 The two workstreams are independent: this report uses only real
 tip-angle data and the canonical scalar model; the shape audit uses only
@@ -13,8 +15,10 @@ interface: `sim.py`, `simulate(k, tau, max_rate, phi_fn, t_end, dt)` /
 theta in degrees from vertical, 1-minute reference step
 (`PROBLEM_STATEMENT.md` §2, guarded by `check_model_contract.py`).
 **The model has no light-intensity input and no counteracting term:**
-under a fixed light angle phi its long-run equilibrium is theta = phi,
-so it has no intensity-dependent equilibrium.
+under a fixed model light-direction input `phi`, its long-run equilibrium
+is `theta = phi`, so it has no intensity-dependent equilibrium. In this
+benchmark, the shared 90-degree value is the nominal protocol/model input,
+not a measured incident-light direction for each plant.
 Changing the gain k cannot change that asymptote (it can change
 finite-time trajectories). What is benchmarked below as W1 is therefore
 not the published model unchanged: it is the published model plus a
@@ -67,9 +71,11 @@ In the archive, theta is positive toward the light for both `L` and `R`
 plants (both sides bend to positive theta), so the archived sign
 convention is "toward the source". BendLab's theta has exactly this
 meaning (deviation from vertical toward phi), so the mapping is
-theta_BendLab = theta_archive, in degrees, with no re-signing. The lamp
-is a horizontal side panel, so the known shared light angle is
-**phi = 90°** for every plant.
+theta_BendLab = theta_archive, in degrees, with no re-signing. The source
+protocol describes a front-positioned unilateral-light panel. The benchmark
+uses a shared nominal side-light input of **phi = 90°** for every plant; the
+archived files do not record lamp and plant positions needed to establish
+each plant's exact incident-light direction.
 
 **Discrepancy flagged (as requested).** The paper states unilateral
 intensities spanning 0.7–7 W/m², and the archive's plotting code uses a
@@ -98,7 +104,7 @@ benchmark uses a separate wrapper, fitted on training plants only:
 
 - **W1 (the benchmark proper):** the canonical model augmented by the
   wrapper `k(I) = a·I^b` (power-law gain, the same functional family as
-  the paper's transduction ν(I) ∝ I^α), phi = 90° shared and fixed,
+  the paper's transduction ν(I) ∝ I^α), nominal phi = 90° shared and fixed,
   tau and max_rate shared, theta(0) = each plant's observed initial
   angle. This wrapper is an addition for this benchmark, not part of
   the published model. All-data fit (on every 4th observation, about
@@ -127,7 +133,7 @@ Median per-plant trajectory RMSE (degrees; 268 plants):
 
 | Model | median RMSE | final-angle error (median) |
 |---|---:|---:|
-| **W1 BendLab wrapper, phi=90** | **14.41** | **+13.4 (overshoot)** |
+| **W1 BendLab wrapper, nominal phi=90** | **14.41** | **+13.4 (overshoot)** |
 | W2 diagnostic, phi_eff(I) | 9.97 | −0.6 |
 | B1 group-mean curve | 9.73 | −0.1 |
 | B1r group-mean, recentered to each plant's theta(0) | 10.03 | −0.3 |
@@ -146,10 +152,10 @@ does not improve it; B1's advantage is trajectory shape, not offsets. W1's
 error grows with intensity (median RMSE 10.3° at 0.7 W/m² → 16.4° at
 5.8) and with time (2.9° in 0–2 h, comparable to persistence; 14.9° in
 6–12 h), with a systematic positive late bias: the model keeps driving
-theta toward 90° while measured plants settle into an operational
+theta toward its nominal 90° target while measured plants settle into an operational
 late-window plateau at 18–37°. The measured
 group means are also visibly non-monotone (rise, overshoot around
-8–10 h, settle), a shape this model cannot produce under the known phi = 90° geometry (narrowed precisely below).
+8–10 h, settle), a shape this model cannot produce with its fixed nominal phi = 90° input (narrowed precisely below).
 See `fig1_mean_trajectories.png`, `fig2_heldout_by_intensity.png`.
 
 Leave-one-intensity-group-out (held group untouched in fitting and
@@ -162,15 +168,15 @@ group, because in this model intensity changes speed, not the
 equilibrium angle, and the data's late-window plateau is what varies
 with intensity. A fixed-phi lag model is not incapable of overshoot in
 general (it can overshoot past a target); the limitation here is
-specific: with phi = 90° it cannot rise, peak at 25–45°, and turn back
-down while still far below 90°, which is the measured shape.
+specific: with its model input fixed at nominal phi = 90° it cannot rise, peak
+at 25–45°, and turn back down while still far below its target, which is the measured shape.
 `fig3_loio_by_intensity.png`.
 
 Per-plant calibration is a different question and is far worse: fitting
-(k, tau) per plant on 0–4 h only (phi=90, non-binding cap) and
+(k, tau) per plant on 0–4 h only (nominal phi=90, non-binding cap) and
 forecasting 4–22 h gives median forecast RMSE **51.1°** and median
 final error **+55.7°** (early-window fits choose large k with
-tau ≈ 10 h, then run away toward 90°). On the SAME 4–22 h window
+tau ≈ 10 h, then run away toward the nominal 90° model target). On the SAME 4–22 h window
 (common-window comparison added in this revision), population-level
 held-out prediction by W1 has median RMSE 15.1°: poor, but not the
 calibration catastrophe. The two modes answer different questions and
@@ -182,15 +188,17 @@ Diagnostic locating the failure: per-plant fits to each full-duration
 trajectory (fits use every 4th observation, about 16-minute spacing,
 at a 4-minute integration step; this is a downsampled full-trajectory
 fit, not a fit to every observation) with phi free reach median RMSE
-4.09° versus 11.58° with phi fixed at 90°. The
-fitted phi_free is median 28.8° (IQR 20.8–37.7°) and **rises with
-intensity** (22.5° at 0.7 W/m² → 40.7° at 5.8), tracking the paper's own
-late-window plateau angles (0.32–0.60 rad ≈ 18–35°). In other words, whenever
-this scalar model fits these data, "phi0" is functioning as an
-empirical equilibrium angle that absorbs the balance between the light
-drive and the counteracting gravitropic/proprioceptive terms that the
-Kempinski ORGAN model carries explicitly (its β and γ terms) and
-BendLab omits - not as the known 90° lamp direction.
+4.09° versus 11.58° with nominal phi fixed at 90°. The
+fitted `phi_free` has median 28.8° (IQR 20.8–37.7°) and **rises with
+intensity** (22.5° at 0.7 W/m² → 40.7° at 5.8), alongside the paper's own
+late-window plateau angles (0.32–0.60 rad ≈ 18–35°). This is consistent
+with an empirical equilibrium/target-angle interpretation of the fitted
+parameter, but does not establish physical lamp geometry. The archive
+lacks per-plant lamp and plant positions, so `phi_free` is not a measured
+incident-light direction; it may also absorb model mismatch, including
+effects of the counteracting gravitropic/proprioceptive terms represented
+explicitly by the Kempinski ORGAN model (its β and γ terms) but omitted
+from this scalar model.
 
 Sensitivity to fit subsampling (added in this revision,
 `workstream_a/sensitivity_all_observations.py`): refitting the all-data
@@ -204,12 +212,12 @@ stand.
 ## 4. Recommendation on scalar-model transfer
 
 1. **Do not transfer the current scalar model, as published, to
-   intensity-varying phototropism prediction.** With the true light
-   geometry imposed (phi = 90°) it is beaten by a group-mean baseline
+   intensity-varying phototropism prediction.** With the benchmark's
+   nominal phi = 90° input fixed, it is beaten by a group-mean baseline
    on external data, at every intensity and in extrapolation, with a
    systematic late overshoot. Precisely: the tested intensity-augmented
-   wrapper (W1) underperforms on this external assay with known
-   phi = 90°. That is a structural limitation (the model's long-run
+   wrapper (W1) underperforms on this external assay under the
+   nominal phi = 90° model input. That is a structural limitation (the model's long-run
    equilibrium is phi whatever k does), not a calibration problem.
    This result does not invalidate the model's earlier in-assay fits to
    the Brooks data, which used a different protocol and a different

@@ -1,7 +1,8 @@
 """Preregistered Phase E evaluation of an intensity-dependent restoring term.
 
-W3 keeps the physical light angle fixed at 90 degrees and the response gain
-shared across intensity. The restoring coefficient follows
+W3 keeps the nominal 90-degree side-light protocol input fixed and the response gain
+shared across intensity. The archive does not provide per-plant incident-light angles.
+The restoring coefficient follows
 
 gamma(I) = exp(c0 + c1 * ln(I))
 
@@ -33,7 +34,7 @@ SEED = 42
 N_FOLDS = 5
 SUB = 4
 FIT_DT = 1.0 / 60.0
-PHI_LIGHT = 90.0
+PHI_LIGHT = 90.0  # nominal protocol/model input, not measured per plant
 BASELINE_THRESHOLD_DEG = 9.73
 BASELINE_REPRO_TOL_DEG = 0.05
 MAX_NFEV = 120
@@ -487,7 +488,7 @@ def main():
         "n_folds": N_FOLDS,
         "fit_subsample_every_nth_observation": SUB,
         "integration_dt_h": FIT_DT,
-        "physical_light_angle_deg": PHI_LIGHT,
+        "nominal_protocol_light_angle_deg": PHI_LIGHT,
         "baseline_success_threshold_deg": BASELINE_THRESHOLD_DEG,
         "primary_success": bool(w3_primary < BASELINE_THRESHOLD_DEG),
         "primary_median_rmse_deg": [

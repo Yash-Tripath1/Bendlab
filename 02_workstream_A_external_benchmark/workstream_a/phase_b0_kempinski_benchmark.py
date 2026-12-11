@@ -8,13 +8,13 @@ no light-intensity input: intensity enters only through a clearly
 separated wrapper fitted here on training data only,
 
     k(I) = a * I**b        (wrapper intensity law, this file only)
-    phi  = 90 deg          (fixed horizontal side light, shared, known)
+    phi  = 90 deg          (fixed nominal side-light input, shared; not measured per plant)
     tau, max_rate shared;  theta(0) = each plant's observed initial angle
 
-A second diagnostic wrapper (W2) additionally lets an effective target
-angle phi_eff(I) vary with intensity. W2 is a structural diagnostic, not
-a candidate published model: it shows what the scalar model must absorb
-into phi0 to represent intensity-dependent steady states.
+A second diagnostic wrapper (W2) additionally lets an effective model
+target angle phi_eff(I) vary with intensity. W2 is a structural diagnostic,
+not a candidate published model: it tests whether that extra flexibility
+can reduce mismatch; its fitted angles are not measurements of lamp geometry.
 
 Evaluation is leakage-safe: plants are never split across train/test;
 plant-held-out folds are stratified by intensity; leave-one-intensity-
@@ -54,7 +54,7 @@ _ARGS, _ = _ap.parse_known_args() if __name__ != "__main__" else (_ap.parse_args
 DATA = _ARGS.data
 OUT = HERE / "outputs"
 SEED = 42
-PHI_LIGHT = 90.0          # horizontal side light, degrees from vertical
+PHI_LIGHT = 90.0          # nominal shared side-light input, degrees from vertical
 FIT_DT = 1.0 / 60.0       # model contract step (1 min)
 SUB = _ARGS.fit_subsample    # fit subsampling (see --fit-subsample); eval on all points
 
@@ -120,7 +120,7 @@ def simulate_population(plants_idx, plants, k_per_plant, tau, max_rate,
 def fit_wrapper(train_idx, plants, phi_mode):
     """Fit (a, b, tau, max_rate[, phi_eff params]) on training plants only.
 
-    phi_mode 'fixed90': phi=90 for all. 'phi_of_I': phi_eff(I)=clip(c0+c1*logI)
+    phi_mode 'fixed90': nominal model input phi=90 for all. 'phi_of_I': phi_eff(I)=clip(c0+c1*logI)
     shared law fitted on train only (LOIO interpolates by construction).
     """
     train = [plants[i] for i in train_idx]
@@ -422,7 +422,7 @@ def main():
     report["population_W1_rmse_4_22h_common_window_median_deg"] = float(
         late_rows["rmse_4_22h"].median())
 
-    # ---- diagnostic: per-plant full-curve fits, phi fixed 90 vs phi free
+    # ---- diagnostic: nominal phi=90 input fixed vs per-plant effective target fit
     diag = []
     for i, p in enumerate(plants):
         for mode in ("phi90", "phi_free"):
@@ -465,7 +465,7 @@ def main():
         "phi_free_p25_p75_deg": [float(free["phi_fit_deg"].quantile(.25)),
                                  float(free["phi_fit_deg"].quantile(.75))],
         "note": "phi_free is an effective equilibrium/target angle per plant, "
-                "not the known 90 deg lamp geometry"}
+                "not a per-plant measured lamp direction; 90 deg is the nominal model input"}
 
     with open(str(OUT / "benchmark_summary.json"), "w") as fh:
         json.dump(report, fh, indent=2)

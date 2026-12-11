@@ -36,7 +36,7 @@ np.save(os.path.join(OUT, "all_data_W2_params.npy"),
                   m2["phi_params"][0], m2["phi_params"][1]]))
 
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
-for ax, pred, title in ((axes[0], p1, "W1: BendLab + k(I)=aI^b, phi=90 deg"),
+for ax, pred, title in ((axes[0], p1, "W1: BendLab + k(I)=aI^b, nominal phi=90 deg"),
                         (axes[1], p2, "W2 diagnostic: phi_eff(I) also fitted")):
     for I, g in df.groupby("light_i"):
         gm = g.groupby("dt")["theta"].agg(["mean", "std", "count"])
@@ -56,7 +56,7 @@ fig.tight_layout(); fig.savefig(os.path.join(OUT, "fig1_mean_trajectories.png"),
 held = pd.read_csv(os.path.join(OUT, "plant_heldout_per_plant.csv"))
 order = ["W1_bendlab_kI_phi90", "W2_bendlab_kI_phiI_diagnostic",
          "B1_group_mean_curve", "B2_saturating"]
-labels = ["W1 BendLab\nphi=90", "W2 diagnostic\nphi_eff(I)", "B1 group\nmean curve", "B2 saturating\nexponential"]
+labels = ["W1 BendLab\nnominal phi=90", "W2 diagnostic\nphi_eff(I)", "B1 group\nmean curve", "B2 saturating\nexponential"]
 tab = held.groupby(["model", "I"])["rmse_deg"].median().unstack(0)
 x = np.arange(len(tab)); w = 0.2
 fig, ax = plt.subplots(figsize=(9, 4.2))
@@ -94,12 +94,12 @@ fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
 axes[0].hist(cal["rmse_forecast_4_22h_deg"], bins=25, color="#DD8452")
 axes[0].axvline(cal["rmse_forecast_4_22h_deg"].median(), color="k", lw=1.5)
 axes[0].set_xlabel("forecast RMSE 4-22 h [deg]"); axes[0].set_ylabel("plants")
-axes[0].set_title("Per-plant calibration (fit 0-4 h, phi=90): forecast error")
+axes[0].set_title("Per-plant calibration (fit 0-4 h, nominal phi=90): forecast error")
 for I, g in free.groupby("I"):
     axes[1].scatter(np.full(len(g), I) + np.random.default_rng(1).normal(0, 0.03, len(g)),
                     g["phi_fit_deg"], s=12, alpha=0.6)
 axes[1].axhline(90, color="red", lw=1.5)
-axes[1].text(5.8, 92, "known lamp geometry: 90 deg", ha="right", fontsize=8, color="red")
+axes[1].text(5.8, 92, "nominal protocol input: 90 deg", ha="right", fontsize=8, color="red")
 axes[1].set_xlabel("intensity [W/m^2]"); axes[1].set_ylabel("fitted phi_free [deg]")
 axes[1].set_title("Full-curve per-plant fits: effective angle phi_free")
 for ax in axes: ax.grid(alpha=0.3)

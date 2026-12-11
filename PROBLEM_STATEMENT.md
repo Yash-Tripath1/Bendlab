@@ -80,7 +80,7 @@ checks in [check_model_contract.py](check_model_contract.py).
 | $k$ | degrees h$^{-1}$ | Response gain: the bend rate the response is driven toward per unit sine of the angular difference between light direction and stem axis |
 | $\tau$ | h | Time constant of the sensing and response lag |
 | $r_{\max}$ (`max_rate`) | degrees h$^{-1}$ | Maximum permitted bend rate |
-| $\phi_0$ | degrees | Effective light (target) angle under a static-light regime. In fits to measured plants it is a per-plant fitted parameter and may absorb lamp geometry and initial-orientation offsets; it should not be read as a directly measured lamp azimuth |
+| $\phi_0$ | degrees | Effective model target angle under a static-light regime. In fits to measured plants it is a per-plant fitted parameter, not a direct measurement of lamp direction; it may absorb unrecorded geometry, initial-orientation offsets, and model mismatch. The external unilateral-light archive lacks lamp and plant positions needed to resolve each plant's incident-light direction |
 
 The term $\sin(\phi-\theta)$ follows the qualitative form of the
 Blaauw sine law for first positive phototropism. The first-order lag

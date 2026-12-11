@@ -21,10 +21,10 @@ unidentifiable when the observed trajectory never reaches that limit.
 
 | Parameter | Symbol | Interpretation |
 |---|---|---|
-| Response gain | `k` | Strength of the response to the angular difference between the stem and the light direction |
+| Response gain | `k` | Strength of the response to the angular difference between the stem and the model-supplied light direction |
 | Sensing lag | `tau` | Time constant with which the bend rate approaches its stimulus-dependent value |
 | Maximum bend rate | `max_rate` | Upper bound on the rate of change of stem angle, in degrees per hour |
-| Light angle | `phi0` | Direction of the incident light under the static-light regime, in degrees |
+| Model target angle | `phi0` | Static-light direction supplied to the model; when fitted to a plant trajectory, this is an effective fitted target, not a per-plant measurement of incident-light direction, and may absorb unrecorded geometry or model mismatch |
 
 The simulator integrates a two-state model for stem angle and bend rate.
 Its purpose is not to reproduce the complete physiology of phototropism,

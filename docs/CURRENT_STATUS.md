@@ -12,7 +12,7 @@ Can different internal parameters of a sunflower seedling produce
 nearly identical bending behaviour, and which parameters can a bending
 curve actually reveal? BendLab is a model-identifiability study built
 on a four-parameter phenomenological model (sensitivity k, lag tau,
-bend-rate cap max_rate, effective light angle phi0). It is not, at
+bend-rate cap max_rate, effective model target angle phi0). It is not, at
 present, evidence for a particular biological mechanism.
 
 ## Established (with evidence graded)
@@ -50,26 +50,29 @@ present, evidence for a particular biological mechanism.
   about 96% of simulated datasets (control geometry: chance). This is a
   simulation-based estimate, not a laboratory guarantee.
 - **External benchmark on 268 unilateral trajectories (Phase B0
-  Workstream A, Kempinski et al. 2026, 0.7–5.8 W/m²):** fixing
-  `phi = 90` degrees to physical horizontal lamp geometry with an
+  Workstream A, Kempinski et al. 2026, 0.7–5.8 W/m²):** W1 fixes
+  `phi = 90` degrees as the nominal side-light model input; the archive
+  does not record the lamp and plant positions needed to establish each
+  plant's exact incident-light direction. With this input, an
   intensity-gain wrapper (`W1`, `k(I) = a * I^b`) fails to beat simple
   empirical baselines (plant-held-out median RMSE 14.41 degrees vs 9.73
   degrees intensity-group mean curve `B1` and 10.92 degrees saturating
   exponential `B2`; LOIO median RMSE 10.4–16.5 degrees across
-  intensities). Because measured stems settle into late-window plateaus
-  around 18–37 degrees (per-plant `phi_free` median 28.8 degrees) rather
-  than 90 degrees, `phi0` in the canonical scalar model functions as an
-  empirical equilibrium angle: allowing an intensity-dependent effective
-  angle (`W2` diagnostic, `phi_eff(I)`) lowers plant-held-out median
-  RMSE to 9.97 degrees.
+  intensities). Measured stems settle into late-window plateaus around
+  18–37 degrees (per-plant `phi_free` median 28.8 degrees), consistent
+  with an effective equilibrium/target-angle role for fitted `phi0` in
+  this scalar model. It is not a per-plant measurement of lamp direction
+  and may absorb model mismatch. Allowing an intensity-dependent
+  effective angle (`W2` diagnostic, `phi_eff(I)`) lowers plant-held-out
+  median RMSE to 9.97 degrees.
 - **Multi-segment stem shape narrows `k` degeneracy but leaves
   `max_rate` blind (Phase B0 Workstream B):** the 5-segment coupled
   chain (`04_shape_extension_branch/sim_multiseg.py`) reduces to
   `sim.py` exactly at `zeta = 0`. Refining tip-matched twins using stem
   curvature cuts `k` error by 46.8% under a leakage-safe reference/query
   split (`phi0` varying; 49.2% in-population) and by 33.4–36.7% when
-  `phi0` is fixed at 60 or 90 degrees, while `max_rate` error changes by
-  at most ~1.1%.
+  `phi0` is fixed as an imposed simulator input at 60 or 90 degrees,
+  while `max_rate` error changes by at most ~1.1%.
 - **Growth-aware phototropism audit (`growth_phase/`, n = 213 paired
   seedlings with starting length `L0`):** `L0` is positively associated
   with early 0–2 h bending rate (+2.12 deg/h per log-length unit, 95% CI
@@ -97,7 +100,9 @@ present, evidence for a particular biological mechanism.
   -0.484 (95% CI [-0.572, -0.396]), which supports the intensity trend in
   sign within this parameterization, not a biological mechanism. The
   fitted `max_rate` is an effective model parameter, not a measured
-  physiological limit (`02_workstream_A_external_benchmark/PHASE_E_RESULTS.md`).
+  physiological limit. W3 uses the nominal 90-degree side-light direction
+  as a fixed input, not a per-plant measured illumination angle
+  (`02_workstream_A_external_benchmark/PHASE_E_RESULTS.md`).
 
 ## Withdrawn or corrected, on the record
 
@@ -116,8 +121,9 @@ present, evidence for a particular biological mechanism.
 - Wet-lab validation of any stimulus or protocol claim.
 - Mechanistic straightening/equilibrium formulation (`sim_gamma.py` /
   `sim_clock_gamma.py`) benchmarked directly on the multi-intensity
-  external dataset so `phi_light = 90` degrees remains physical lamp
-  geometry while `gamma` sets the equilibrium angle.
+  external dataset using the nominal fixed `phi_light = 90`-degree input,
+  while `gamma` sets the model-implied equilibrium angle. The archive does
+  not resolve the exact light direction at each plant.
 - Model v2 head-to-head: circadian clock versus biphasic memory kernel
   on held-out data (specified, not run).
 - H8 v2 harder adaptive design (specified, not run).

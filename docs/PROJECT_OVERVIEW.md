@@ -25,8 +25,8 @@ shape-aware parameter-identification tests, and growth-aware analyses.
 
 ## Canonical model
 
-The model tracks stem angle `theta` and bend rate `r` under light direction
-`phi(t)`:
+The model tracks stem angle `theta` and bend rate `r` under a
+model-supplied light-direction input `phi(t)`:
 
 ```text
 tau * dr/dt = k * sin(phi(t) - theta) - r
@@ -35,13 +35,15 @@ dtheta/dt   = r_clipped
 ```
 
 The four parameters are response gain `k` (degrees/hour), sensing lag `tau`
-(hours), maximum bend-rate parameter `max_rate` (degrees/hour), and light or
-effective target angle `phi0` (degrees). In the numerical update, the rate
+(hours), maximum bend-rate parameter `max_rate` (degrees/hour), and the
+effective model target-angle input `phi0` (degrees). In the numerical update, the rate
 first relaxes toward the stimulus, is then clipped, and the angle is updated.
-`phi0` is not automatically the physical lamp angle when the scalar model is
-used as an empirical fit. The model is a minimal phenomenological
-representation, not a physiological model of auxin transport, growth zones,
-or whole-plant structure. See [`sim.py`](../sim.py),
+`phi0` is not automatically the actual lamp angle when the scalar model is
+used as an empirical fit. For the unilateral-light comparisons, 90 degrees is
+the nominal protocol direction fixed as a model input; the archives do not
+record the lamp and plant positions needed to establish a per-plant incident
+angle. The model is a minimal phenomenological representation, not a
+physiological model of auxin transport, growth zones, or whole-plant structure. See [`sim.py`](../sim.py),
 [`PROBLEM_STATEMENT.md`](../PROBLEM_STATEMENT.md), and the data contract in
 [`docs/DATA_CONTRACT.md`](DATA_CONTRACT.md).
 
@@ -75,16 +77,19 @@ analysis records remain in
 
 Phase B0 Workstream A evaluates the scalar model on 268 independent
 unilateral-light trajectories from the Kempinski et al. (2026) archive,
-covering 10 intensities from 0.7 to 5.8 W/m2. In the benchmark, W1 fixes the
-lamp direction at 90 degrees and puts intensity in an added gain wrapper.
+covering 10 intensities from 0.7 to 5.8 W/m2. In the benchmark, W1 fixes a
+nominal side-light direction of 90 degrees as its model input and puts intensity
+in an added gain wrapper; the archive does not provide a measured angle for
+each plant.
 Its median held-out RMSE is 14.41 degrees, versus 9.73 degrees for the B1
 intensity-group-mean baseline. The W2 intensity-dependent effective-angle
 model is a structural diagnostic, not a proposed mechanism; its median is
 9.97 degrees. The report notes that measured late-window plateaus are around
-18-37 degrees, so the scalar `phi0` acts as an empirical effective angle in
-this assay rather than identifying the physical lamp direction. This is a
-benchmark of the stated wrappers on this archive, not evidence for a
-biological mechanism or a claim about other species and protocols.
+18-37 degrees, consistent with an effective equilibrium/target-angle role
+for fitted `phi0` in this scalar model. It is not a per-plant measurement of
+lamp direction and may absorb model mismatch. This is a benchmark of the
+stated wrappers on this archive, not evidence for a biological mechanism
+or a claim about other species and protocols.
 
 The later Phase E W3 comparison and its fixed-threshold result are described
 separately below and in

@@ -67,7 +67,7 @@
   "n_folds": 5,
   "fit_subsample_every_nth_observation": 4,
   "integration_dt_h": 0.016666666666666666,
-  "physical_light_angle_deg": 90.0,
+  "nominal_protocol_light_angle_deg": 90.0,
   "baseline_success_threshold_deg": 9.73,
   "primary_success": false,
   "primary_median_rmse_deg": [

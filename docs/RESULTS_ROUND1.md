@@ -309,8 +309,8 @@ trajectory deviated by only 1.07 degrees. An earlier apparent 33-degree
 separation effect did not reproduce on the corrected population and is
 attributed to the morning-only sample. Whether the connected region
 narrows at its most extreme points remains unresolved. The audit also
-confirmed that `phi0`, as the experimental light condition, must be held
-fixed in crossover analyses rather than averaged between sources.
+confirmed that `phi0`, as an imposed shared model input in this simulation,
+must be held fixed in crossover analyses rather than averaged between sources.
 
 ## Computational cost
 

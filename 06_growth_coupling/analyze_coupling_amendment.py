@@ -328,7 +328,7 @@ def main() -> None:
             "static_light is not passed as light_fn"
         ),
         "review_verified_setup_facts": {
-            "static_physical_light_phi_deg": 90.0,
+            "static_nominal_light_phi_deg": 90.0,
             "static_phi90_theta_start_deg": 5.0,
             "static_phi90_theta_after_24h_deg": 90.7,
             "one_batch_213_plants_24h_dt_1_over_60_runtime_seconds": 0.028,

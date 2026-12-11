@@ -335,7 +335,7 @@ if (typeof document !== "undefined"){
       { lab:"k (light sensitivity)", val:fmt(k), unit:"deg/h, ensemble spread " + fmt(100*pred.std[0]/k,1) + "%" },
       { lab:"tau (response lag)", val:fmt(tau), unit:"hours, ensemble spread " + fmt(100*pred.std[1]/tau,1) + "%" },
       { lab:"max_rate (bend rate limit)", val:fmt(mr), unit:"deg/h, unreliable, see note", grey:true },
-      { lab:"phi0 (effective light angle)", val:fmt(phi), unit:"deg, ensemble spread " + fmt(pred.std[3],1) + " deg" }
+      { lab:"phi0 (effective model target angle)", val:fmt(phi), unit:"deg, ensemble spread " + fmt(pred.std[3],1) + " deg" }
     ];
     $("paramGrid").innerHTML = cards.map(c =>
       '<div class="param' + (c.grey?" grey":"") + '"><div class="lab">' + c.lab + '</div><div class="val">' + c.val + '</div><div class="unit">' + c.unit + '</div></div>').join("");

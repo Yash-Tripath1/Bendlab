@@ -18,11 +18,16 @@ dtheta/dt = r_clipped
 | `k0` | deg/h | Base light sensitivity | 4.7 | 4.74 |
 | `tau` | h | Lag | 0.10 | 0.10 (lifted 0.05->0.10) |
 | `max_rate` | deg/h | Speed limit | 75.3 | 75.3 |
-| `phi0` | deg | Light direction | 56.4 | 56.4 |
+| `phi0` | deg | Model light-direction input | 56.4 | 56.4 |
 | `gamma` | /h | Proprioception (feel own bend) | 0.0 | 0.0 (ZT9 needs clock, not gamma) |
 | `a` | 0-1 | Clock strength | 0.90 | 0.90 = 90% swing |
 | `phase` | h | Clock max phase | 7.6 | 7.6h |
 | `ZT_start` | h | Absolute ZT at t=0 | 9.0 | 9.0 for ZT9 |
+
+When fitted to a plant trajectory, `phi0` is an effective model target
+angle, not a per-plant measurement of lamp direction. Without recorded
+lamp and plant positions, the fit cannot resolve the incident direction
+for that plant; `phi0` may also absorb model mismatch.
 
 - `gamma=0, a=0` -> **original 4-dial exactly** (backward compatible)
 - `B = k0 / gamma` = Bending Number (Bastien, L=1)

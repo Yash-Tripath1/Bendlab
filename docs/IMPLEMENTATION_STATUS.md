@@ -25,8 +25,9 @@ documents. The canonical cross-workstream summary is
 
 - Wet-lab validation of stimulus, protocol, growth, or mechanism claims.
 - Direct testing of mechanistic straightening or equilibrium formulations
-  on the multi-intensity external archive while keeping lamp geometry
-  physical.
+  on the multi-intensity external archive using the nominal 90-degree
+  side-light protocol/model input. The archive lacks lamp and plant
+  positions needed to establish each plant's incident-light direction.
 - A held-out head-to-head comparison of circadian gating and the
   biphasic-memory candidate, which is specified but not run.
 - The harder H8 v2 adaptive design, which is specified but not run.

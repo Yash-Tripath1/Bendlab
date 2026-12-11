@@ -20,7 +20,7 @@ BendLab is simulation and data analysis only. We have grown no plants. Everythin
 
 A seedling's stem tip angle θ (degrees from vertical) evolves in one-minute steps:
 
-- **Stimulus:** s = k · g · sin(φ − θ), where φ is the effective light direction, g is the effective light strength, and k is the plant's light sensitivity.
+- **Stimulus:** s = k · g · sin(φ − θ), where φ is the model's effective light-direction input, g is the effective light strength, and k is the plant's light sensitivity.
 - **Bend rate:** the bending speed r relaxes toward s with time constant tau (hours). Slow tau = sluggish plant.
 - **Speed limit:** r is clipped to ±max_rate (degrees per hour).
 - **Advance:** θ increases by r each step.
@@ -32,7 +32,7 @@ So each simulated plant is just four numbers:
 | k | How strongly light pulls the plant |
 | tau | How quickly the bending speed responds (memory/sluggishness) |
 | max_rate | The maximum bend rate permitted by the model |
-| φ0 (phi0) | The light direction the plant is responding to (fitted, for static-light experiments) |
+| φ0 (phi0) | The static-light direction supplied to the model; when fitted to a plant trajectory it is an effective target angle, not a per-plant lamp measurement, and may absorb unrecorded geometry or model mismatch |
 
 This simplicity is deliberate: with only four parameters, we can fit real plants, search huge populations, and understand exactly why the model succeeds or fails. It is also the model's main limitation (Section 9).
 
