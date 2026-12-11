@@ -66,7 +66,7 @@
 </style>
 </head>
 <body>
-<nav class="site-nav" aria-label="BendLab navigation" style="max-width:1180px"><span class="brand">BendLab</span><a href="about.html">About</a><a href="index.html">Simulator</a><a class="active" aria-current="page" href="model.html">Trained model</a><a href="fitter.html">Curve fitter</a><span class="spacer"></span><a href="https://github.com/Yash-Tripath1/Bendlab" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+<nav class="site-nav" aria-label="BendLab navigation" style="max-width:1180px"><span class="brand">BendLab</span><a href="about.html">About</a><a href="index.html">Simulator</a><a class="active" aria-current="page" href="model.html">Trained model</a><a href="fitter.html">Curve fitter</a><a href="research-paper.html">Paper</a><span class="spacer"></span><a href="https://github.com/Yash-Tripath1/Bendlab" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
 <header>
   <h1>BendLab: Trained Inverse Model <span style="color:var(--muted);font-weight:500">(research prototype, not peer reviewed)</span></h1>
   <p>One neural network ensemble, trained on 100,000 simulated BendLab seedlings with curves truncated at random hours, predicts the hidden parameters from a bending curve observed for any length of time. Paste a curve, then drag the observation window to see what can be known by each hour.</p>
@@ -344,7 +344,7 @@ if (typeof document !== "undefined"){
       { lab:"k (light sensitivity)", val:fmt(k), unit:"deg/h, ensemble spread " + fmt(100*pred.std[0]/k,1) + "%" },
       { lab:"tau (response lag)", val:fmt(tau), unit:"hours, ensemble spread " + fmt(100*pred.std[1]/tau,1) + "%" },
       { lab:"max_rate (bend rate limit)", val:fmt(mr), unit:"deg/h, unreliable, see note", grey:true },
-      { lab:"phi0 (effective light angle)", val:fmt(phi), unit:"deg, ensemble spread " + fmt(pred.std[3],1) + " deg" }
+      { lab:"phi0 (effective model target angle)", val:fmt(phi), unit:"deg, ensemble spread " + fmt(pred.std[3],1) + " deg" }
     ];
     $("paramGrid").innerHTML = cards.map(c =>
       '<div class="param' + (c.grey?" grey":"") + '"><div class="lab">' + c.lab + '</div><div class="val">' + c.val + '</div><div class="unit">' + c.unit + '</div></div>').join("");

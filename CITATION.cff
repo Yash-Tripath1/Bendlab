@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: >-
+  Please cite the BendLab v2.0.0 software release using its version-specific
+  Zenodo DOI, 10.5281/zenodo.24917472. The concept DOI identifies the version
+  series. The software code remains MIT-licensed; bundled data may retain
+  separate source terms.
+title: 'BendLab: reproducible software and analyses of sunflower phototropism'
+type: software
+authors:
+  - family-names: Tripathi
+    given-names: Anadi
+    orcid: https://orcid.org/0009-0002-9827-698X
+  - family-names: Siddiqui
+    given-names: Umaid
+version: v2.0.0
+date-released: '2026-12-07'
+doi: '10.5281/zenodo.24917472'
+url: 'https://zenodo.org/records/24917472'
+license: MIT
+abstract: >-
+  BendLab is research software for simulating and analysing sunflower
+  stem-angle responses to unilateral light. It implements a four-parameter
+  phenomenological bending model and includes workflows and saved outputs for
+  fitting published trajectories, studying parameter identifiability, and
+  evaluating held-out predictions. The v2.0.0 release archives the reviewed
+  paper-facing analyses and reproducibility materials. The results are
+  computational analyses and model comparisons; they do not establish a
+  biological mechanism or constitute new wet-lab validation. See the README,
+  Quickstart, data provenance, evidence, and reproducibility documentation
+  for use and scope.
+keywords:
+  - sunflower
+  - phototropism
+  - plant movement
+  - parameter identifiability
+  - dynamical systems
+  - reproducible research
+repository-code: 'https://github.com/Yash-Tripath1/Bendlab'
+identifiers:
+  - type: doi
+    value: '10.5281/zenodo.23457744'
+    description: Zenodo concept DOI for the software version series

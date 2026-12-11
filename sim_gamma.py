@@ -6,6 +6,8 @@ Model v2 candidate A, following the proprioception term of Bastien et al.
     tau * dr/dt = k * sin(phi - theta) - gamma * theta - r
     r is clipped to [-max_rate, max_rate];  dtheta/dt = r.
 
+Here `phi` is a model-specified light-direction input; a fitted `phi0` is
+an effective model target, not necessarily a measured lamp direction.
 gamma (per hour) is the proprioceptive sensitivity: the larger theta, the
 stronger the straightening stimulus. gamma = 0 (default) reproduces sim.py
 exactly; the regression check in check_model_v2.py verifies this to

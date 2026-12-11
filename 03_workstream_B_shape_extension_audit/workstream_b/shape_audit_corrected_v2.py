@@ -9,10 +9,10 @@ Questions:
      (v3 selects them with six tip summary features)?
   Q3 Does the twin-refinement result survive a reference/query split
      (scalers and neighbour pools fitted on the reference half only)?
-  Q4 What remains if phi0 is treated as a KNOWN shared assay input
-     (fixed for every plant) instead of a per-plant sampled parameter?
-     Two fixed cases: 60 deg (sensitivity case, v1) and 90 deg (the
-     assay-matched horizontal side-light angle). Metrics whose normalising
+  Q4 What remains if phi0 is treated as a FIXED shared model input
+     (fixed for every simulated plant) instead of a per-plant sampled
+     parameter? Two fixed cases: 60 deg (sensitivity case, v1) and 90 deg
+     (the nominal assay-matched side-light input). Metrics whose normalising
      parameter range is zero in a fixed case are UNDEFINED: they are
      serialised as null with an explanation, never as NaN.
 
@@ -210,7 +210,7 @@ def main():
             results["q3_full_trajectory_similarity"] = trajectory_rmse(
                 tip, query_idx, first, refined)
 
-    # --- Q4: phi0 as known shared input (two fixed cases)
+    # --- Q4: phi0 as imposed shared model input (two fixed cases)
     for fixed in (60.0, 90.0):
         dfF, featF, _, _ = build_population(phi_fixed=fixed)
         resF, _, _, _ = twin_refinement(featF, "s_shape_sign_changes")

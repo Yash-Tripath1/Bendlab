@@ -22,7 +22,8 @@ k0 : base light sensitivity (degrees/hour; the stimulus is a target bend
     rate, so k carries rate units as in sim.py).
 tau : sensing lag (hours).
 max_rate : bend-rate limit (degrees/hour).
-phi0 : light angle (degrees).
+phi0 : model light-direction input (degrees); fitted values are effective
+    targets, not per-plant lamp-position measurements.
 gamma : proprioceptive sensitivity (per hour), as in sim_gamma.py.
 a : clock amplitude, 0 <= a <= 1 (fractional modulation of k0).
 phase : circadian time (hours) at which k_eff is maximal.

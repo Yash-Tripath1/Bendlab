@@ -1,9 +1,9 @@
-# Phase B0 — Workstream B: audit of the shape-extension submission
+# Phase B0 - Workstream B: audit of the shape-extension submission
 
 **Scope of this audit.** Independent check of the `shape-extension`
-branch of umaidsiddiqui10/Bendlab at commit
-`494687940c3490d1af6e4ac36abf4a4a59adc7e5` (branch tip verified
-2026-10-18; it has not moved from the submitted snapshot). This
+branch at commit `494687940c3490d1af6e4ac36abf4a4a59adc7e5` (branch tip
+verified 2026-10-18; it has not moved from the submitted snapshot; see the
+[archived provenance record](../docs/archive/PACKAGE_README_2026-10-23.md)). This
 workstream is independent of the Kempinski benchmark (Workstream A):
 nothing here uses real-plant data, and nothing in Workstream A is
 evidence for or against this extension. The branch was cloned to an
@@ -17,8 +17,8 @@ the previous audit. Its model interface is `sim.py`: `simulate(k, tau,
 max_rate, phi_fn, t_end, dt)` and `batch_simulate(...)` implementing
 `tau dr/dt = k sin(phi - theta) - r`, cap applied after the lag update,
 `theta` from vertical in degrees. There is no light-intensity input
-anywhere in the model; `phi0` is a per-plant effective light angle in
-the population generators. Measured-data interface remains the Brooks
+anywhere in the model; `phi0` is an imposed per-plant model target angle
+in the simulated population generators, not a measured lamp direction. Measured-data interface remains the Brooks
 S13 tip angles via `fit_real.py` / `data_real.py`.
 
 ## Claim-by-claim audit
@@ -98,10 +98,10 @@ S13 tip angles via `fit_real.py` / `data_real.py`.
   fitted phi0 as an *effective* angle that "may absorb lamp geometry and
   initial-orientation offsets" and should not be read as a measured lamp
   azimuth.
-- **Issue.** Under a standardised fixed-light assay the lamp direction
-  is a known, shared experimental input (e.g. 90 deg for horizontal side
-  light), not a plant property. Recovering a randomised experimental
-  condition from shape data (phi0 +45.9%) is a statement about the
+- **Issue.** In a standardized fixed-light simulation, the nominal
+  side-light direction (e.g. 90 deg) is an imposed, shared model input,
+  not a plant property or a per-plant measurement. Recovering a randomized
+  model input from shape data (`phi0` +45.9%) is a statement about the
   decoder, not about identifying a physiological parameter of a plant.
   The pre-registered criterion (≥25% reduction for ≥2 of the four
   original parameters) is met only because phi0 counts as one of the
@@ -111,10 +111,10 @@ S13 tip angles via `fit_real.py` / `data_real.py`.
   **max_rate +1.1%** (does not; consistent with the exact non-binding-cap
   degeneracy). Only 1 of 3 physiological parameters qualifies.
 - **Direct tests (run here).** Repeating the primary protocol with
-  phi0 fixed for every plant (known shared input; same seeds and other
-  parameters), at two values: **60 deg (sensitivity case):**
-  k +33.4%, tau +13.1%, max_rate −0.8%. **90 deg (the assay-matched
-  horizontal side-light angle):** k +36.7%, tau +5.2%, max_rate −0.3%.
+  phi0 fixed for every simulated plant (imposed shared model input; same
+  seeds and other parameters), at two values: **60 deg (sensitivity case):**
+  k +33.4%, tau +13.1%, max_rate −0.8%. **90 deg (the nominal
+  assay-matched side-light input):** k +36.7%, tau +5.2%, max_rate −0.3%.
   Shape refinement still helps k materially in both, but the margin is
   smaller than in the randomised-phi0 design, because much of the
   tip-space degeneracy in the submitted design was manufactured by
@@ -126,10 +126,10 @@ S13 tip angles via `fit_real.py` / `data_real.py`.
   supersedes corrected v1 without altering it) serialises them as
   JSON null with an explanatory note, never as NaN. Reporting k, tau
   and max_rate separately from phi0, as this audit does, is the
-  required accounting under a standardised fixed-light assay.
+  required accounting under a standardized fixed-input simulation.
 - **Recommended action.** In future reports: (i) headline k, tau,
   max_rate; (ii) report phi0 recovery separately and labelled as
-  recovery of an imposed light-direction offset; (iii) pre-register any
+  recovery of an imposed model-angle offset; (iii) pre-register any
   criterion on the physiological parameters only.
 
 ### 5. Model assumptions and limits
@@ -193,11 +193,11 @@ recommends it; nothing here evaluates it.)
 Reproducible, honestly reported simulation study with one inert code
 bug (item 2), one claim that needs narrowing (item 3), and one
 accounting issue that changes how the headline should be read: with
-phi0 treated as the known assay input it is, shape refinement improves
-identification of **k** (and of the shape-making parameters c and zeta),
-does not help tau under the primary protocol, and cannot help max_rate
-under static light. The v3 "SUPPORTED" verdict stands only for the
-four-parameter accounting that counts phi0. Pre-registration timing is
-not independently verifiable from public history. None of this is
-evidence about real sunflower stems; that requires image-derived
-centerlines the project does not yet have.
+phi0 treated as the imposed shared model input in these simulations,
+shape refinement improves identification of **k** (and of the shape-making
+parameters c and zeta), does not help tau under the primary protocol, and
+cannot help max_rate under static light. The v3 "SUPPORTED" verdict stands
+only for the four-parameter accounting that counts phi0. Pre-registration
+timing is not independently verifiable from public history. None of this is
+evidence about real sunflower stems; that requires image-derived centerlines
+the project does not yet have.

@@ -65,7 +65,7 @@
 </style>
 </head>
 <body>
-<nav class="site-nav" aria-label="BendLab navigation" style="max-width:1180px"><span class="brand">BendLab</span><a href="about.html">About</a><a href="index.html">Simulator</a><a href="model.html">Trained model</a><a class="active" aria-current="page" href="fitter.html">Curve fitter</a><span class="spacer"></span><a href="https://github.com/Yash-Tripath1/Bendlab" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+<nav class="site-nav" aria-label="BendLab navigation" style="max-width:1180px"><span class="brand">BendLab</span><a href="about.html">About</a><a href="index.html">Simulator</a><a href="model.html">Trained model</a><a class="active" aria-current="page" href="fitter.html">Curve fitter</a><a href="research-paper.html">Paper</a><span class="spacer"></span><a href="https://github.com/Yash-Tripath1/Bendlab" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
 <header>
   <h1>BendLab: Phototropism Parameter Inference <span style="color:var(--muted);font-weight:500">(research prototype, not peer reviewed)</span></h1>
   <p>Paste exactly 13 stem-angle readings in degrees, sampled every 2 hours from 0 to 24 h under static light.</p>
@@ -106,8 +106,8 @@
       </div>
       <div class="card">
         <h2>Limitations</h2>
-        <p class="small">Deterministic BendLab curve fit. Assumes an initially upright, stationary seedling under constant light. A good fit does not prove these are the plant's unique biological parameters, particularly when a parameter is flagged as unidentifiable.</p>
-        <p class="small"><b>k</b>: light sensitivity (deg/h); <b>tau</b>: response lag (h); <b>max_rate</b>: bend-rate limit (deg/h); <b>phi0</b>: effective light angle (deg).</p>
+        <p class="small">Deterministic BendLab curve fit. Assumes an initially upright, stationary seedling under constant light. A good fit does not prove these are the plant's unique biological parameters, particularly when a parameter is flagged as unidentifiable. The fitted <b>phi0</b> is an effective model target angle, not a per-plant measurement of lamp direction, and may absorb model mismatch.</p>
+        <p class="small"><b>k</b>: light sensitivity (deg/h); <b>tau</b>: response lag (h); <b>max_rate</b>: bend-rate limit (deg/h); <b>phi0</b>: effective model target angle (deg).</p>
       </div>
     </div>
   </div>
@@ -444,7 +444,7 @@ if (typeof document !== "undefined"){
         binds
           ? { lab:"max_rate: Max bend rate", val:fmt(mr), unit:"deg/h" }
           : { lab:"max_rate: Max bend rate", val:"≥ "+fmt(diag.peakDemand), unit:"deg/h · not identifiable", grey:true },
-        { lab:"phi0: Effective light angle", val:fmt(phi), unit:"deg" }
+        { lab:"phi0: Effective model target angle", val:fmt(phi), unit:"deg" }
       ];
       $("paramGrid").innerHTML = cards.map(c=>
         `<div class="param${c.grey?" grey":""}"><div class="lab">${c.lab}</div><div class="val">${c.val}</div><div class="unit">${c.unit}</div></div>`).join("");

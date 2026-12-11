@@ -1,0 +1,25 @@
+{
+  "upload_type": "software",
+  "title": "BendLab: reproducible software and analyses of sunflower phototropism",
+  "version": "v2.0.0",
+  "creators": [
+    {
+      "name": "Tripathi, Anadi",
+      "orcid": "0009-0002-9827-698X"
+    },
+    {
+      "name": "Siddiqui, Umaid"
+    }
+  ],
+  "description": "BendLab is research software for simulating and analysing sunflower stem-angle responses to unilateral light. The v2.0.0 release archives the reviewed paper-facing analyses and reproducibility materials. These are computational analyses and model comparisons; they do not establish a biological mechanism or constitute new wet-lab validation. See README.md, docs/QUICKSTART.md, 07_evidence_pack/PAPER_DATA.md, and 07_evidence_pack/REPRODUCIBILITY.md for setup, evidence, data provenance, and limitations. The software code remains MIT-licensed; bundled datasets may retain separate source terms.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "sunflower",
+    "phototropism",
+    "plant movement",
+    "parameter identifiability",
+    "dynamical systems",
+    "reproducible research"
+  ]
+}

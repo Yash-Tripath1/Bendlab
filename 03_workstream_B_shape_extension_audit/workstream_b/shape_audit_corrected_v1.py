@@ -9,8 +9,8 @@ Questions:
      (v3 selects them with six tip summary features)?
   Q3 Does the twin-refinement result survive a reference/query split
      (scalers and neighbour pools fitted on the reference half only)?
-  Q4 What remains if phi0 is treated as a KNOWN shared assay input
-     (fixed for every plant) instead of a per-plant sampled parameter?
+  Q4 What remains if phi0 is treated as a FIXED shared model input
+     (fixed for every simulated plant) instead of a per-plant sampled parameter?
 
 Run from this directory:  python shape_audit_corrected_v1.py
 Outputs: corrected_audit_results.json in this directory.
@@ -20,13 +20,16 @@ from __future__ import annotations
 
 import json
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import StandardScaler
 
-sys.path.insert(0, "/home/user/phase_b0/shape_repo")
+_HERE = Path(__file__).resolve().parent
+_BRANCH = _HERE.parents[1] / "04_shape_extension_branch"
+sys.path.insert(0, str(_BRANCH))
 
 import features as F
 import features_shape as FS
@@ -39,7 +42,7 @@ N_PLANTS = 10_000
 SEEDS = (101, 102, 103)
 N_TWINS = 20
 ALL_PARAMS = list(PARAM_NAMES) + ["c", "zeta"]
-OUT = "/home/user/phase_b0/workstream_b/corrected_audit_results.json"
+OUT = _HERE / "corrected_audit_results.json"
 
 
 def corrected_s_shape(thetas: np.ndarray) -> np.ndarray:
@@ -191,7 +194,7 @@ def main():
             results["q3_full_trajectory_similarity"] = trajectory_rmse(
                 tip, query_idx, first, refined)
 
-    # --- Q4: phi0 as known shared input (fixed 60 deg for every plant)
+    # --- Q4: phi0 as imposed shared model input (fixed 60 deg for every simulated plant)
     df2, feat2, _, _ = build_population(phi_fixed=60.0)
     res2, _, _, _ = twin_refinement(feat2, "s_shape_sign_changes")
     results["primary_phi0_known_fixed60"] = res2

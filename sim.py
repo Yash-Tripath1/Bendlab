@@ -58,8 +58,9 @@ def batch_simulate(k, tau, max_rate, phi0, light_fn=None, t_end: float = 24.0,
     """Vectorised simulation for a whole population, stepped in lockstep.
 
     k, tau, max_rate, phi0 are 1-D arrays of equal length. light_fn(t, phi0)
-    returns the per-plant light angle at time t; the default is static light
-    at each plant's own phi0. Initial states theta0/r0 default to zero.
+    returns each plant's model-specified light-direction input at time t;
+    the default holds that input static at phi0. Initial states theta0/r0
+    default to zero.
 
     Integration is the same scheme as `simulate`, and `simulate` and this
     function agree to machine precision under static light.

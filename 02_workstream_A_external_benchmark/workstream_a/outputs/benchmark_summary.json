@@ -321,6 +321,6 @@
       20.84053586150354,
       37.731682409850045
     ],
-    "note": "phi_free is an effective equilibrium/target angle per plant, not the known 90 deg lamp geometry"
+    "note": "phi_free is an effective fitted target angle per plant, not a measured lamp direction; 90 deg is the nominal model input, and fitted values may absorb model mismatch"
   }
 }

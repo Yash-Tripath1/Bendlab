@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read the BendLab research paper on parameter identifiability and predictive transfer in a minimal model of phototropic stem bending.">
+  <title>Research paper · BendLab</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231b;
+      --muted: #5b6c61;
+      --line: #dce5dd;
+      --paper: #fff;
+      --wash: #f1f5f1;
+      --green: #177245;
+      --green-dark: #105b35;
+      --shadow: 0 14px 40px rgba(24, 54, 35, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--wash);
+      color: var(--ink);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--green-dark); }
+    a:focus-visible { outline: 3px solid #e09b33; outline-offset: 3px; border-radius: 4px; }
+    .site-nav {
+      max-width: 1180px; margin: 0 auto; padding: 16px 24px 0;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .brand { margin-right: 8px; font-weight: 800; color: var(--ink); text-decoration: none; }
+    .site-nav a:not(.brand) {
+      padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--paper); color: #41544a; font-size: 13px; font-weight: 650;
+      text-decoration: none;
+    }
+    .site-nav a.active { background: var(--green); border-color: var(--green); color: white; }
+    .site-nav .spacer { flex: 1; }
+    main { width: min(1120px, calc(100% - 36px)); margin: 28px auto 54px; }
+    .hero, .panel {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero { padding: clamp(24px, 5vw, 54px); }
+    .eyebrow { margin: 0 0 9px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { max-width: 850px; margin: 0; font: 750 clamp(30px, 5vw, 48px)/1.12 Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+    .authors { margin: 16px 0 2px; font-weight: 700; }
+    .affiliation { margin: 0; color: var(--muted); font-size: 14px; }
+    .lede { max-width: 780px; margin: 24px 0 0; color: #34483b; font-size: 18px; line-height: 1.6; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 42px; padding: 9px 16px; border: 1px solid var(--line);
+      border-radius: 999px; background: white; color: var(--ink); font-size: 14px;
+      font-weight: 700; text-decoration: none;
+    }
+    .button.primary { background: var(--green); border-color: var(--green); color: white; }
+    .button:hover { border-color: var(--green); }
+    .button.primary:hover { background: var(--green-dark); }
+    .doi-row { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 17px; color: var(--muted); font-size: 13px; }
+    .doi-row a { font-weight: 650; }
+    .layout { display: grid; grid-template-columns: minmax(0, .92fr) minmax(300px, 1.08fr); gap: 18px; margin-top: 18px; }
+    .panel { padding: 24px clamp(20px, 3vw, 32px); }
+    h2 { margin: 0 0 14px; font: 700 24px/1.2 Georgia, "Times New Roman", serif; }
+    .abstract p { margin: 0 0 12px; }
+    .abstract p:last-child { margin-bottom: 0; }
+    .toc { background: #fbfdfb; }
+    .toc p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .toc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .toc-list a {
+      display: flex; justify-content: space-between; gap: 10px; padding: 9px 11px;
+      border: 1px solid var(--line); border-radius: 10px; background: white;
+      color: var(--ink); font-size: 13px; text-decoration: none;
+    }
+    .toc-list a:hover { border-color: var(--green); color: var(--green-dark); }
+    .toc-list small { flex: 0 0 auto; color: var(--muted); }
+    .reader { margin-top: 18px; padding: 24px; }
+    .reader-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .reader-head p { max-width: 640px; margin: -5px 0 14px; color: var(--muted); font-size: 14px; }
+    .reader-frame {
+      display: block; width: 100%; height: min(82vh, 1050px); min-height: 680px;
+      border: 1px solid var(--line); border-radius: 12px; background: #e9eee9;
+    }
+    .fallback { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+    footer { padding: 0 18px 30px; color: var(--muted); text-align: center; font-size: 13px; }
+    @media (max-width: 800px) {
+      main { width: min(100% - 24px, 700px); margin-top: 18px; }
+      .site-nav { padding-inline: 12px; }
+      .layout { grid-template-columns: 1fr; }
+      .reader { padding: 16px; }
+      .reader-frame { height: 75vh; min-height: 560px; }
+    }
+    @media (max-width: 480px) {
+      .toc-list { grid-template-columns: 1fr; }
+      .reader-frame { min-height: 480px; }
+      .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="BendLab navigation">
+    <a class="brand" href="index.html">BendLab</a>
+    <a href="about.html">About</a>
+    <a href="index.html">Simulator</a>
+    <a href="model.html">Trained model</a>
+    <a href="fitter.html">Curve fitter</a>
+    <a class="active" aria-current="page" href="research-paper.html">Paper</a>
+    <span class="spacer"></span>
+    <a href="https://github.com/Yash-Tripath1/Bendlab" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Research paper · 27 pages</p>
+      <h1>Parameter identifiability and predictive transfer in a minimal model of phototropic stem bending</h1>
+      <p class="authors">Anadi Tripathi and Umaid Siddiqui</p>
+      <p class="affiliation">Independent researchers · Corresponding author: Anadi Tripathi · <a href="https://orcid.org/0009-0002-9827-698X">ORCID 0009-0002-9827-698X</a></p>
+      <p class="lede">A close fit does not by itself show that a model’s parameters are identifiable—or that its predictions will transfer. This study examines both questions in a minimal model of sunflower phototropic bending.</p>
+      <div class="links">
+        <a class="button primary" href="papers/BENDLAB_Research.pdf#toolbar=1&view=FitH" target="_blank" rel="noopener">Open the full paper</a>
+        <a class="button" href="papers/BENDLAB_Research.pdf" download>Download the PDF</a>
+        <a class="button" href="https://yash-tripath1.github.io/Bendlab/">Project website</a>
+      </div>
+      <div class="doi-row">
+        <span>BendLab v2.0.0 archive: <a href="https://doi.org/10.5281/zenodo.24917472">10.5281/zenodo.24917472</a></span>
+        <span>Concept DOI: <a href="https://doi.org/10.5281/zenodo.23457744">10.5281/zenodo.23457744</a></span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="panel abstract" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>A phenomenological model can reproduce a trajectory closely while leaving some of its parameters undetermined. We separate these properties for a four-parameter model of phototropic stem bending. The model is fitted to 48 published sunflower stem-angle curves and tested on held-out blocks and on an independent archive of 88,504 observations from 268 plants.</p>
+        <p><strong>Results.</strong> In-sample fit is close, with a median per-plant error of 1.80 degrees against a plant-to-plant spread 0.21 times as large. Parameters are not equally determined: under a local Jacobian criterion the bend-rate limit is non-estimable in 47 of 48 fits, and the fitted limit exceeds the observed peak rate in 40 of 48. Fitted effective target angles (<code>phi0</code>) have a median of 46.8 degrees, compared with the nominal 90-degree side-light model input. These are fitted quantities, not measurements of each plant's incident-light direction; archived lamp and plant positions are unavailable, and <code>phi0</code> may absorb model mismatch. Transfer is weaker. Leave-one-block-out error is 11.75 degrees against a matched in-sample 9.35. On the external archive the preregistered dynamic model reaches 10.00 degrees against 9.73 for a dynamics-free intensity-group mean; the prespecified threshold was not met, and a paired comparison does not separate the two (+0.051 degrees, 95 per cent interval −0.195 to +0.280, p = 0.92). Leave-one-intensity-out validation instead ranks it first of six, though only nominally: the margin over the runner-up is 0.005 degrees. In a 400,000-plant simulation, nearest-neighbour recovery is accurate for gain, lag and the model's target-angle parameter (<code>phi0</code>; median relative errors 1.1, 1.4 and 1.1 per cent) but poor for the bend rate (32.6 per cent).</p>
+        <p><strong>Conclusions.</strong> Trajectory shape constrains some parameters tightly and others hardly at all, a close fit does not license prediction beyond the fitted conditions, and evaluation design determines which of these conclusions is visible. The work is restricted to sunflower seedlings under laboratory unilateral light; no mechanism is claimed.</p>
+      </section>
+
+      <section class="panel toc" aria-labelledby="contents-title">
+        <h2 id="contents-title">Jump to a section</h2>
+        <p>Select a section to open the PDF at the relevant page in the reader below. Browser PDF controls support search and zoom.</p>
+        <div class="toc-list">
+          <a href="papers/BENDLAB_Research.pdf#page=1" target="paper-viewer">Abstract <small>p. 1</small></a>
+          <a href="papers/BENDLAB_Research.pdf#page=2" target="paper-viewer">Introduction <small>p. 2</small></a>
+          <a href="papers/BENDLAB_Research.pdf#page=3" target="paper-viewer">Results <small>p. 3</small></a>
+          <a href="papers/BENDLAB_Research.pdf#page=15" target="paper-viewer">Discussion <small>p. 15</small></a>
+          <a href="papers/BENDLAB_Research.pdf#page=17" target="paper-viewer">Methods <small>p. 17</small></a>
+          <a href="papers/BENDLAB_Research.pdf#page=23" target="paper-viewer">Limitations <small>p. 23</small></a>
+          <a href="papers/BENDLAB_Research.pdf#page=24" target="paper-viewer">Conclusion <small>p. 24</small></a>
+          <a href="papers/BENDLAB_Research.pdf#page=25" target="paper-viewer">Data &amp; code <small>p. 25</small></a>
+          <a href="papers/BENDLAB_Research.pdf#page=26" target="paper-viewer">Contributions <small>p. 26</small></a>
+          <a href="papers/BENDLAB_Research.pdf#page=27" target="paper-viewer">References <small>p. 27</small></a>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel reader" aria-labelledby="reader-title">
+      <div class="reader-head">
+        <div>
+          <h2 id="reader-title">Read the full paper</h2>
+          <p>The original PDF is embedded below so figures, equations, and pagination stay faithful to the manuscript. If the viewer does not load in your browser, open or download the PDF directly.</p>
+        </div>
+        <a class="button" href="papers/BENDLAB_Research.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a>
+      </div>
+      <iframe class="reader-frame" name="paper-viewer" title="Full 27-page BendLab research paper" src="papers/BENDLAB_Research.pdf#toolbar=1&navpanes=0&view=FitH" loading="lazy">
+        <p>Your browser cannot display embedded PDFs. <a href="papers/BENDLAB_Research.pdf">Open the paper PDF</a>.</p>
+      </iframe>
+      <p class="fallback">The PDF contains selectable text. Use the viewer’s search control to find a term or jump to a page.</p>
+    </section>
+  </main>
+
+  <footer>BendLab · Research paper and project materials</footer>
+</body>
+</html>

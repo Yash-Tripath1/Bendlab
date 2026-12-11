@@ -117,10 +117,11 @@ def batch_simulate(k, tau, max_rate, phi0, c, light_fn=None,
 
     k, tau, max_rate, phi0, c are 1-D arrays of equal length. zeta is a
     scalar or an equal-length array (sensitivity gradient, 0 = uniform
-    chain). light_fn(t, phi0) returns the per-plant light angle at time
-    t; the default is static light at each plant's own phi0. Initial
-    states are uniform along each stem: theta0/r0 default to zero (whole
-    plant vertical and still) and may be scalars or (n_plants,) arrays.
+    chain). light_fn(t, phi0) returns each plant's model-specified
+    light-direction input at time t; the default holds that input static
+    at phi0. Initial states are uniform along each stem: theta0/r0 default
+    to zero (whole plant vertical and still) and may be scalars or
+    (n_plants,) arrays.
 
     Integration is the same scheme as `simulate`. Under static light with
     uniform initial state, `simulate` and this function agree to within
